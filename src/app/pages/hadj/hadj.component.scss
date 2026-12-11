@@ -1,0 +1,246 @@
+:host {
+  display: block;
+}
+
+.entete {
+  margin-bottom: clamp(44px, 6vw, 72px);
+}
+
+/* ------------------------------------------------------------------ programme */
+.programme-grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px 60px;
+  align-items: end;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dates {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.date {
+  display: grid;
+  gap: 6px;
+}
+
+.date-libelle {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-clair);
+}
+
+.date-valeur {
+  font-family: var(--police-titre);
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  font-weight: 300;
+  line-height: 1;
+  white-space: nowrap;
+
+  em {
+    font-style: italic;
+    color: var(--accent-clair);
+  }
+}
+
+.date-trait {
+  position: relative;
+  flex: 1;
+  min-width: 60px;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0 6px, transparent 6px 12px);
+
+  app-icone {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    font-size: 22px;
+    color: var(--accent);
+    transform: translate(-50%, -50%) rotate(45deg);
+    animation: vol 4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+}
+
+@keyframes vol {
+  0% { left: 0; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+.programme-compte {
+  grid-column: 2;
+  justify-self: start;
+
+  @media (max-width: 900px) {
+    grid-column: 1;
+  }
+}
+
+/* ------------------------------------------------------------------ dossier */
+.dossier {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 90px);
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dossier-icone {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 28px;
+  border-radius: 18px;
+  background: var(--nuit);
+  color: var(--accent-clair);
+  font-size: 30px;
+}
+
+.titre-bloc {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  margin-bottom: 18px;
+}
+
+/* ------------------------------------------------------------------ paiement */
+.paiement-grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.paiement-texte {
+  margin: 26px 0 22px;
+}
+
+.lien-document {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bleu);
+}
+
+.carte-bancaire {
+  --reflet-x: 30%;
+  --reflet-y: 20%;
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1.586;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: 24px;
+  color: #fff;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 70% at 100% 0%, rgba(11, 192, 247, 0.45), transparent 60%),
+    radial-gradient(ellipse 70% 80% at 0% 100%, rgba(2, 110, 185, 0.7), transparent 60%),
+    linear-gradient(135deg, var(--nuit-3), var(--nuit));
+  box-shadow: 0 40px 80px -30px rgba(6, 24, 43, 0.7);
+
+  p {
+    margin: 0;
+  }
+}
+
+.cb-haut {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: auto;
+}
+
+.cb-puce {
+  width: 46px;
+  height: 34px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, var(--accent-clair), var(--accent-fonce));
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+.cb-type {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-clair);
+}
+
+.cb-libelle {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.cb-rib {
+  margin: 4px 0 18px !important;
+  font-family: var(--police-titre);
+  font-size: clamp(1.25rem, 3vw, 1.9rem);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  user-select: all;
+}
+
+.cb-bas {
+  display: flex;
+  gap: 32px;
+  font-size: 13.5px;
+}
+
+.cb-copier {
+  position: absolute;
+  right: clamp(22px, 3vw, 34px);
+  top: clamp(22px, 3vw, 34px);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  transition: background 0.4s, color 0.4s;
+
+  &:hover {
+    background: var(--accent);
+    color: var(--nuit);
+  }
+
+  @media (max-width: 520px) {
+    position: static;
+    margin-top: 16px;
+    align-self: flex-start;
+  }
+}
+
+.reflet {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--reflet-x) var(--reflet-y), rgba(255, 255, 255, 0.25), transparent 40%);
+}

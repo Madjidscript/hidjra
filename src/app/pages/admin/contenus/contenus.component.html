@@ -1,0 +1,185 @@
+@let d = def();
+<div class="a-page-tete">
+  <div>
+    <h1>{{ d.titre }}</h1>
+    <p>{{ d.texte }}</p>
+  </div>
+  <div class="a-page-actions">
+    <button type="button" class="a-bouton a-bouton-principal" (click)="ouvrir()">
+      <app-icone nom="plus" /> Ajouter une {{ d.singulier }}
+    </button>
+  </div>
+</div>
+
+@if (avecType()) {
+  <div class="a-onglets">
+    <button type="button" class="a-onglet" [class.actif]="filtre() === ''" (click)="filtre.set('')">Toutes</button>
+    <button type="button" class="a-onglet" [class.actif]="filtre() === 'HADJ'" (click)="filtre.set('HADJ')"><app-icone nom="kaaba" /> Hadj</button>
+    <button type="button" class="a-onglet" [class.actif]="filtre() === 'OUMRA'" (click)="filtre.set('OUMRA')"><app-icone nom="croissant" /> Oumra</button>
+  </div>
+}
+
+@if (erreur(); as e) {
+  <p class="a-alerte erreur">{{ e }}</p>
+}
+@if (succes(); as s) {
+  <p class="a-alerte succes"><app-icone nom="check" /> {{ s }}</p>
+}
+
+@if (elements(); as liste) {
+  @if (visibles().length) {
+    <div class="a-table-cadre">
+      <table class="a-table">
+        <thead>
+          <tr>
+            <th style="width: 72px"></th>
+            <th>{{ genre() === 'formules' ? 'Formule' : 'Titre' }}</th>
+            @if (avecType()) {
+              <th>Pèlerinage</th>
+            }
+            @if (genre() === 'formules') {
+              <th>Prix</th>
+            }
+            @if (genre() === 'articles') {
+              <th>Date</th>
+            }
+            <th>Ordre</th>
+            <th>Sur le site</th>
+            <th class="a-droite">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (x of visibles(); track x['id']) {
+            <tr>
+              <td>
+                @if (x['image']) {
+                  <img class="a-miniature" [src]="x['image']" alt="" loading="lazy" />
+                } @else {
+                  <span class="a-miniature" style="display: block"></span>
+                }
+              </td>
+              <td>
+                <div class="a-fort">
+                  {{ x['nom'] ?? x['titre'] }}
+                  @if (x['vedette']) {
+                    <span class="a-badge NOUVELLE" style="margin-left: 6px">Mise en avant</span>
+                  }
+                </div>
+                <div class="a-doux">{{ x['accroche'] ?? x['lieu'] ?? x['lien'] }}</div>
+              </td>
+              @if (avecType()) {
+                <td>{{ x['type'] === 'HADJ' ? 'Hadj' : 'Oumra' }}</td>
+              }
+              @if (genre() === 'formules') {
+                <td>{{ x['prix'] ? (x['prix'] | number: '1.0-0' : 'fr-FR') + ' FCFA' : '—' }}</td>
+              }
+              @if (genre() === 'articles') {
+                <td class="a-doux">{{ x['datePublication'] | date: 'dd/MM/yyyy' }}</td>
+              }
+              <td>{{ x['ordre'] }}</td>
+              <td>
+                <label class="a-interrupteur" [attr.aria-label]="'Afficher ' + (x['nom'] ?? x['titre']) + ' sur le site'">
+                  <input type="checkbox" [checked]="x['actif']" (change)="basculer(x)" />
+                  <span class="a-glissiere"></span>
+                </label>
+              </td>
+              <td class="a-droite" style="white-space: nowrap">
+                <button type="button" class="a-bouton a-bouton-icone" (click)="ouvrir(x)" aria-label="Modifier"><app-icone nom="crayon" /></button>
+                <button type="button" class="a-bouton a-bouton-icone a-bouton-danger" style="margin-left: 6px" (click)="supprimer(x)"
+                  aria-label="Supprimer"><app-icone nom="poubelle" /></button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="a-carte a-vide">
+      <app-icone [nom]="d.icone" />
+      <p>Rien ici pour l’instant.</p>
+      <button type="button" class="a-bouton" (click)="ouvrir()"><app-icone nom="plus" /> Ajouter une {{ d.singulier }}</button>
+    </div>
+  }
+} @else if (!erreur()) {
+  <div class="a-chargement"></div>
+}
+
+<!-- ------------------------------------------------------------ tiroir d'édition -->
+@if (edition(); as e) {
+  <div class="a-tiroir-voile" (click)="fermer()" aria-hidden="true"></div>
+  <form class="a-tiroir" role="dialog" aria-modal="true" [attr.aria-label]="(e['id'] ? 'Modifier' : 'Ajouter') + ' une ' + d.singulier"
+    (ngSubmit)="enregistrer()" (keydown.escape)="fermer()" novalidate>
+    <div class="a-tiroir-tete">
+      <h2>{{ e['id'] ? 'Modifier' : 'Ajouter' }} une {{ d.singulier }}</h2>
+      <button type="button" class="a-bouton a-bouton-icone a-bouton-discret" (click)="fermer()" aria-label="Fermer"><app-icone nom="fermer" /></button>
+    </div>
+
+    <div class="a-tiroir-corps">
+      @if (erreurEdition(); as m) {
+        <p class="a-alerte erreur" role="alert">{{ m }}</p>
+      }
+      <div class="a-champs" style="grid-template-columns: 1fr 1fr">
+        @for (c of d.champs; track c.cle) {
+          <div class="a-champ" [class.large]="c.large || c.genre === 'lien' || c.genre === 'image'">
+            @switch (c.genre) {
+              @case ('offre') {
+                <label [for]="'c-' + c.cle">{{ c.libelle }}{{ c.requis ? ' *' : '' }}</label>
+                <select [id]="'c-' + c.cle" [name]="c.cle" [ngModel]="e[c.cle]" (ngModelChange)="maj(c.cle, $event)">
+                  <option value="HADJ">Hadj</option>
+                  <option value="OUMRA">Oumra</option>
+                </select>
+              }
+              @case ('interrupteur') {
+                <span class="a-libelle">{{ c.libelle }}</span>
+                <label class="a-interrupteur">
+                  <input type="checkbox" [name]="c.cle" [checked]="e[c.cle]" (change)="maj(c.cle, $any($event.target).checked)" />
+                  <span class="a-glissiere"></span>
+                  {{ e[c.cle] ? 'Oui' : 'Non' }}
+                </label>
+              }
+              @case ('zone') {
+                <label [for]="'c-' + c.cle">{{ c.libelle }}{{ c.requis ? ' *' : '' }}</label>
+                <textarea [id]="'c-' + c.cle" [name]="c.cle" rows="3" [ngModel]="e[c.cle]" (ngModelChange)="maj(c.cle, $event)"></textarea>
+              }
+              @case ('image') {
+                <span class="a-libelle">{{ c.libelle }}</span>
+                <div class="a-image-champ">
+                  @if (e[c.cle]) {
+                    <img [src]="e[c.cle]" alt="Aperçu" />
+                  } @else {
+                    <span class="a-miniature" style="display: block; width: 96px; height: 72px"></span>
+                  }
+                  <div class="a-image-actions">
+                    <label class="a-bouton" style="justify-self: start">
+                      <input type="file" accept="image/jpeg,image/png,image/webp" (change)="choisirImage($event)" />
+                      <app-icone nom="image" /> {{ envoiImage() ? 'Envoi…' : 'Choisir une image' }}
+                    </label>
+                    <input [name]="c.cle" type="text" placeholder="ou adresse de l’image" [ngModel]="e[c.cle]"
+                      (ngModelChange)="maj(c.cle, $event)" />
+                  </div>
+                </div>
+                <span class="a-aide">JPEG, PNG ou WebP, 8 Mo au plus. Format paysage conseillé.</span>
+              }
+              @default {
+                <label [for]="'c-' + c.cle">{{ c.libelle }}{{ c.requis ? ' *' : '' }}</label>
+                <input [id]="'c-' + c.cle" [name]="c.cle"
+                  [type]="c.genre === 'nombre' || c.genre === 'prix' ? 'number' : c.genre === 'date' ? 'date' : c.genre === 'lien' ? 'url' : 'text'"
+                  [ngModel]="e[c.cle]" (ngModelChange)="maj(c.cle, $event)" />
+              }
+            }
+            @if (c.aide) {
+              <span class="a-aide">{{ c.aide }}</span>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="a-tiroir-pied">
+      <button type="button" class="a-bouton" (click)="fermer()">Annuler</button>
+      <button type="submit" class="a-bouton a-bouton-principal" [disabled]="enregistrement() || envoiImage()">
+        <app-icone nom="check" /> {{ enregistrement() ? 'Enregistrement…' : 'Enregistrer' }}
+      </button>
+    </div>
+  </form>
+}

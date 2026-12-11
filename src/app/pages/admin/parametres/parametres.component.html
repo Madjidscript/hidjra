@@ -1,0 +1,85 @@
+<div class="a-page-tete">
+  <div>
+    <h1>Paramètres du site</h1>
+    <p>Coordonnées, dates, ouverture des formulaires, RIB… Ce qui est réglé ici s’affiche sur le site.</p>
+  </div>
+</div>
+
+@if (groupes().length) {
+  <nav class="pa-sommaire" aria-label="Groupes de paramètres">
+    @for (g of groupes(); track g.cle) {
+      <button type="button" class="a-onglet" (click)="aller(g.cle)"><app-icone [nom]="g.icone" /> {{ g.titre }}</button>
+    }
+  </nav>
+}
+
+@if (erreur(); as e) {
+  <p class="a-alerte erreur" role="alert">{{ e }}</p>
+}
+@if (succes(); as s) {
+  <p class="a-alerte succes" role="status"><app-icone nom="check" /> {{ s }}</p>
+}
+
+@for (g of groupes(); track g.cle) {
+  <section class="a-carte" [id]="'groupe-' + g.cle" style="scroll-margin-top: 90px">
+    <h2 class="a-carte-titre"><app-icone [nom]="g.icone" /> {{ g.titre }}</h2>
+    <p class="a-carte-sous-titre">{{ g.texte }}</p>
+
+    <div class="a-champs">
+      @for (p of g.parametres; track p.cle) {
+        <div class="a-champ" [class.large]="p.type === 'LISTE' || p.type === 'TEXTE_LONG'" [class.pa-modifie]="estModifie(p)">
+          @switch (p.type) {
+            @case ('BOOLEEN') {
+              <span class="a-libelle">{{ p.libelle }}</span>
+              <label class="a-interrupteur">
+                <input type="checkbox" [checked]="valeur(p) === 'true'" (change)="changer(p, $any($event.target).checked)" />
+                <span class="a-glissiere"></span>
+                {{ valeur(p) === 'true' ? 'Oui' : 'Non' }}
+              </label>
+            }
+            @case ('LISTE') {
+              <label [for]="p.cle">{{ p.libelle }}</label>
+              <textarea [id]="p.cle" [rows]="lignes(p)" [ngModel]="valeur(p)" (ngModelChange)="changer(p, $event)"></textarea>
+            }
+            @case ('TEXTE_LONG') {
+              <label [for]="p.cle">{{ p.libelle }}</label>
+              <textarea [id]="p.cle" rows="3" [ngModel]="valeur(p)" (ngModelChange)="changer(p, $event)"></textarea>
+            }
+            @case ('DATE') {
+              <label [for]="p.cle">{{ p.libelle }}</label>
+              <input [id]="p.cle" type="date" [ngModel]="valeur(p)" (ngModelChange)="changer(p, $event)" />
+            }
+            @case ('NOMBRE') {
+              <label [for]="p.cle">{{ p.libelle }}</label>
+              <input [id]="p.cle" type="number" inputmode="numeric" [ngModel]="valeur(p)" (ngModelChange)="changer(p, $event === null ? '' : '' + $event)" />
+            }
+            @default {
+              <label [for]="p.cle">{{ p.libelle }}</label>
+              <input [id]="p.cle" [type]="p.type === 'EMAIL' ? 'email' : p.type === 'URL' ? 'url' : p.type === 'TELEPHONE' ? 'tel' : 'text'"
+                [ngModel]="valeur(p)" (ngModelChange)="changer(p, $event)" />
+            }
+          }
+          @if (p.aide) {
+            <span class="a-aide">{{ p.aide }}</span>
+          }
+        </div>
+      }
+    </div>
+  </section>
+} @empty {
+  @if (!erreur()) {
+    <div class="a-chargement"></div>
+  }
+}
+
+@if (modifications().length) {
+  <div class="pa-barre" role="status">
+    <span>{{ modifications().length }} modification{{ modifications().length > 1 ? 's' : '' }} non enregistrée{{ modifications().length > 1 ? 's' : '' }}</span>
+    <span class="a-page-actions">
+      <button type="button" class="a-bouton" (click)="annuler()">Annuler</button>
+      <button type="button" class="a-bouton a-bouton-principal" (click)="enregistrer()" [disabled]="enregistrement()">
+        <app-icone nom="check" /> {{ enregistrement() ? 'Enregistrement…' : 'Enregistrer' }}
+      </button>
+    </span>
+  </div>
+}

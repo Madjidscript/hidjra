@@ -1,0 +1,202 @@
+<!-- =================================================================== HÉROS -->
+<section class="heros sur-nuit">
+  <div class="heros-cadre" aria-hidden="true">
+    <img class="heros-image" src="images/hadj-2025.jpg" alt="" fetchpriority="high" />
+  </div>
+  <div class="heros-voile" aria-hidden="true"></div>
+  <app-etoile class="heros-etoile" trace="intro" />
+
+  <div class="conteneur heros-contenu">
+    <p class="heros-arabe arabe" lang="ar" data-entree>لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ</p>
+    <p class="surtitre heros-etiquette" data-entree>
+      <span class="point-direct"></span> Hadj {{ contenu.hadj.annee }} · {{ contenu.ouvertures.hadj ? 'Préinscriptions ouvertes' : 'Préinscriptions bientôt' }}
+    </p>
+    <h1 class="heros-titre" appTexteDecoupe="lignes" [decoupeAuDemarrage]="true" [decoupeDelai]="0.2">
+      Confiez votre <em>pèlerinage</em> à des professionnels.
+    </h1>
+    <p class="heros-texte" data-entree>
+      Un accompagnement complet, de la préinscription au retour, pour vivre votre Hadj dans les meilleures conditions.
+    </p>
+    <div class="groupe-boutons" data-entree>
+      <a class="bouton" [routerLink]="contenu.liens.preinscriptionHadj" appMagnetique>
+        <span class="bouton-texte"><span>Je me préinscris</span></span>
+        <app-icone nom="fleche" />
+      </a>
+      <a class="bouton bouton-contour" [href]="contenu.lienWhatsapp('Bonjour, je souhaite parler à un conseiller pour le Hadj ' + contenu.hadj.annee + '.')"
+        target="_blank" rel="noopener" appMagnetique>
+        <span class="bouton-texte"><span>Contacter un conseiller</span></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="conteneur heros-bas">
+    <button type="button" class="indicateur" (click)="defilerVersSuite()" data-entree>
+      <span class="indicateur-trait"></span>
+      Découvrir
+    </button>
+    <app-compte-a-rebours class="heros-compte" data-entree [cible]="contenu.hadj.depart"
+      [titre]="'Départ probable · ' + contenu.hadj.departLibelle" />
+  </div>
+</section>
+
+<!-- =================================================================== BANDEAUX -->
+<section class="bandeaux" id="suite" aria-label="Nos services">
+  <app-bandeau-defilant [mots]="motsBandeau" />
+  <app-bandeau-defilant [mots]="motsBandeau2" [sens]="-1" variante="contour" [duree]="46" />
+</section>
+
+<!-- =================================================================== PRÉSENTATION -->
+<section class="section presentation">
+  <div class="conteneur presentation-grille">
+    <div class="presentation-texte">
+      <p class="surtitre" appApparition>Qui sommes-nous</p>
+      <p class="manifeste" appTexteDecoupe="lecture">
+        L’agence Hidjra Voyages Hadj et Oumra, élue meilleure agence d’organisation du Hajj en 2024, est une agence
+        de voyages agréée par l’État. Nos encadreurs expérimentés accompagnent chaque pèlerin, avec une assistance de
+        proximité, du premier rendez-vous jusqu’au retour au pays.
+      </p>
+
+      <ul class="chiffres" appCascade>
+        <li>
+          <span class="chiffre"><span [appCompteur]="10"></span><small>ans</small></span>
+          <span class="chiffre-libelle">d’expertise dans l’organisation des pèlerinages</span>
+        </li>
+        <li>
+          <span class="chiffre">2024</span>
+          <span class="chiffre-libelle">élue meilleure agence d’organisation du Hajj</span>
+        </li>
+        <li>
+          <span class="chiffre chiffre-icone"><app-icone nom="bouclier" /></span>
+          <span class="chiffre-libelle">agence agréée par l’État de Côte d’Ivoire</span>
+        </li>
+      </ul>
+
+      <a routerLink="/a-propos" class="lien-fleche" appApparition>
+        Découvrir l’agence <app-icone nom="fleche-droite" />
+      </a>
+    </div>
+
+    <div class="presentation-visuel">
+      <div class="photo" appApparition="rideau" data-curseur="Voir">
+        <img src="images/equipe.jpeg" alt="L’équipe et les pèlerins de Hidjra Voyages" loading="lazy" [appParallaxe]="10" />
+      </div>
+      <div class="badge" aria-hidden="true">
+        <svg class="badge-texte" viewBox="0 0 200 200">
+          <defs>
+            <path id="cercle-badge" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0" />
+          </defs>
+          <text>
+            <textPath href="#cercle-badge">Élue meilleure agence Hajj 2024 ✦ Hidjra Voyages ✦</textPath>
+          </text>
+        </svg>
+        <app-icone nom="kaaba" class="badge-centre" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== ATOUTS -->
+<section class="section section-sable-2 atouts">
+  <div class="conteneur">
+    <div class="entete-section">
+      <div>
+        <p class="surtitre" appApparition>Pourquoi nous choisir&nbsp;?</p>
+        <h2 class="titre-section" appTexteDecoupe="lignes">Un pèlerinage <em>serein</em>, à chaque étape.</h2>
+      </div>
+      <app-etoile class="atouts-etoile" trace="defilement" [rotation]="true" />
+    </div>
+
+    <div class="atouts-grille" appCascade=".atout" [cascadeEcart]="0.14">
+      @for (a of atouts; track a.titre; let i = $index) {
+        <article class="atout" [appInclinaison]="6">
+          <span class="atout-numero">0{{ i + 1 }}</span>
+          <span class="atout-icone"><app-icone [nom]="a.icone" [epaisseur]="1.2" /></span>
+          <h3>{{ a.titre }}</h3>
+          <p>{{ a.texte }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== FORMULES -->
+<section class="section formules">
+  <div class="conteneur">
+    <div class="entete-section">
+      <div>
+        <p class="surtitre" appApparition>Nos formules de pèlerinage</p>
+        <h2 class="titre-section" appTexteDecoupe="lignes">Trois formules, une même <em>exigence</em>.</h2>
+      </div>
+      <p class="texte-intro" appApparition>
+        Standard, Confort ou VIP : chaque formule comprend le billet, le visa, l’hébergement, la restauration et
+        l’encadrement. Vous choisissez votre chambre, de quatre à deux personnes.
+      </p>
+    </div>
+    <app-formules [groupes]="groupes" />
+  </div>
+</section>
+
+<!-- =================================================================== PARCOURS -->
+<app-parcours [etapes]="contenu.parcoursHadj" titre="Le voyage du pèlerin" />
+
+<!-- =================================================================== PRESTATIONS -->
+<section class="section prestations">
+  <div class="conteneur">
+    <div class="entete-section">
+      <div>
+        <p class="surtitre" appApparition>Nos prestations</p>
+        <h2 class="titre-section" appTexteDecoupe="lignes">Tout est <em>pris en charge</em>.</h2>
+      </div>
+      <p class="texte-intro" appApparition>
+        Vous vous consacrez à l’essentiel ; nous nous occupons du reste, des formalités jusqu’aux visites guidées.
+      </p>
+    </div>
+    <app-prestations [prestations]="contenu.prestationsHadj" />
+  </div>
+</section>
+
+<!-- =================================================================== ÉDITIONS -->
+<section class="section section-sable-2 editions">
+  <div class="conteneur">
+    <div class="entete-section">
+      <div>
+        <p class="surtitre" appApparition>Éditions précédentes</p>
+        <h2 class="titre-section" appTexteDecoupe="lignes">Ils sont partis <em>avec nous</em>.</h2>
+      </div>
+      <p class="texte-intro" appApparition>
+        Chaque année, nos pèlerins reviennent avec des souvenirs. Revivez les éditions passées en images.
+      </p>
+    </div>
+    <app-editions [editions]="contenu.editionsHadj" />
+  </div>
+</section>
+
+<!-- =================================================================== ACTUALITÉS -->
+<section class="section actualites">
+  <div class="conteneur">
+    <div class="entete-section">
+      <div>
+        <p class="surtitre" appApparition>Blog</p>
+        <h2 class="titre-section" appTexteDecoupe="lignes">Les dernières <em>nouvelles</em>.</h2>
+      </div>
+      <p class="texte-intro" appApparition>
+        Informations utiles, guides pratiques et vie de l’agence : suivez Hidjra Voyages.
+      </p>
+    </div>
+
+    <div class="articles" appCascade=".article" [cascadeEcart]="0.12">
+      @for (a of contenu.articles; track a.lien) {
+        <a class="article" [href]="a.lien" target="_blank" rel="noopener" data-curseur="Lire">
+          <div class="article-image">
+            <img [src]="a.image" alt="" loading="lazy" />
+            <span class="article-date"><strong>{{ a.jour }}</strong>{{ a.mois }}</span>
+          </div>
+          <h3>{{ a.titre }}</h3>
+          <span class="article-lien">Lire l’article <app-icone nom="fleche-droite" /></span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<app-appel-action />

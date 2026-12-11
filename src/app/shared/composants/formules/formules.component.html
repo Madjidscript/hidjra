@@ -1,0 +1,52 @@
+@if (groupes().length > 1) {
+  <div class="onglets" role="tablist" [style.--index]="actif()" [style.--nombre]="groupes().length">
+    <span class="pastille" aria-hidden="true"></span>
+    @for (g of groupes(); track g.nom; let i = $index) {
+      <button type="button" role="tab" [attr.aria-selected]="actif() === i" [class.actif]="actif() === i"
+        (click)="choisir(i)">
+        {{ g.nom }}
+      </button>
+    }
+  </div>
+}
+
+<div class="grille" appCascade=".carte" [cascadeEcart]="0.12">
+  @for (f of formules(); track groupes()[actif()].nom + f.nom; let i = $index) {
+    <article class="carte" [class.vedette]="f.vedette" appInclinaison>
+      <div class="carte-image" data-curseur="Voir">
+        <img [src]="f.image" [alt]="'Formule ' + f.nom" loading="lazy" />
+        <span class="carte-numero">0{{ i + 1 }}</span>
+        @if (f.vedette) {
+          <span class="carte-badge">Prestige</span>
+        }
+      </div>
+      <div class="carte-corps">
+        <p class="carte-type">{{ groupes()[actif()].nom }}</p>
+        <h3 class="carte-nom">Formule <em>{{ f.nom }}</em></h3>
+        <p class="carte-accroche">{{ f.accroche }}</p>
+        @if (f.prix) {
+          <p class="carte-prix">À partir de <strong>{{ f.prix | number: '1.0-0' : 'fr-FR' }}</strong> FCFA</p>
+        }
+        <ul class="carte-chambres">
+          @for (n of f.chambres; track n) {
+            <li>
+              <span class="lits" aria-hidden="true">
+                @for (p of places(n); track $index) {
+                  <i></i>
+                }
+              </span>
+              <span>{{ n }} personnes par chambre</span>
+            </li>
+          }
+        </ul>
+        @if (avecLien()) {
+          <a class="carte-lien" [routerLink]="f.lien">
+            En savoir plus
+            <app-icone nom="fleche-droite" />
+          </a>
+        }
+      </div>
+      <span class="reflet" aria-hidden="true"></span>
+    </article>
+  }
+</div>

@@ -1,0 +1,27 @@
+<section class="section enveloppe">
+  <div class="conteneur">
+    <div class="bloc sur-nuit">
+      <div class="lueur" aria-hidden="true"></div>
+      <p class="arabe" lang="ar">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ</p>
+      <h2 class="titre" appTexteDecoupe="lignes">Prêt à commencer votre <em>pèlerinage</em>&nbsp;?</h2>
+      <p class="texte">
+        Notre équipe d’experts est à votre disposition pour vous accompagner dans l’organisation de votre
+        voyage spirituel. Contactez-nous dès maintenant pour un accompagnement personnalisé.
+      </p>
+      <div class="groupe-boutons">
+        <a class="bouton" [routerLink]="contenu.liens.preinscriptionHadj" appMagnetique>
+          <span class="bouton-texte"><span>Je me préinscris</span></span>
+          <app-icone nom="fleche" />
+        </a>
+        <a class="bouton bouton-whatsapp" [href]="contenu.lienWhatsapp('Bonjour Hidjra Voyages, je souhaite des informations.')"
+          target="_blank" rel="noopener" appMagnetique>
+          <app-icone nom="whatsapp" />
+          <span class="bouton-texte"><span>Écrire sur WhatsApp</span></span>
+        </a>
+        <a class="bouton bouton-contour" routerLink="/contact" appMagnetique>
+          <span class="bouton-texte"><span>Nous contacter</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

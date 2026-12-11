@@ -1,0 +1,54 @@
+.whatsapp-flottant {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 800;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 58px;
+  padding: 0 17px;
+  border-radius: 999px;
+  background: var(--whatsapp);
+  color: #fff;
+  box-shadow: 0 16px 40px -12px rgba(37, 211, 102, 0.7);
+  font-size: 13px;
+  font-weight: 600;
+  transition: gap 0.5s var(--sortie), padding 0.5s var(--sortie);
+
+  app-icone {
+    font-size: 24px;
+  }
+
+  span {
+    max-width: 0;
+    white-space: nowrap;
+    opacity: 0;
+    transition: max-width 0.6s var(--sortie), opacity 0.4s;
+  }
+
+  &:hover {
+    gap: 10px;
+    padding: 0 22px;
+
+    span {
+      max-width: 140px;
+      opacity: 1;
+    }
+  }
+
+  /* Un anneau qui s'échappe régulièrement, pour attirer l'œil sans insister */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+    animation: appel 2.8s infinite;
+  }
+}
+
+@keyframes appel {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+  60%, 100% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+}

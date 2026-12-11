@@ -1,0 +1,43 @@
+<main class="cx">
+  <!-- Les orbites du logo, en grand, derrière la carte -->
+  <div class="cx-decor" aria-hidden="true">
+    <span class="cx-orbite o1"></span>
+    <span class="cx-orbite o2"></span>
+    <span class="cx-orbite o3"></span>
+    <span class="cx-avion"><app-icone nom="avion" /></span>
+  </div>
+
+  <form class="cx-carte" novalidate (ngSubmit)="connecter()">
+    <img class="cx-logo" src="images/logo.png" alt="Hidjra Voyages" width="125" height="105" />
+    <p class="cx-surtitre">Espace d’administration</p>
+    <h1>Bon retour parmi nous.</h1>
+    <p class="cx-texte">Demandes des pèlerins, dates, formules et coordonnées du site : tout se règle ici.</p>
+
+    @if (erreur(); as e) {
+      <p class="cx-erreur" role="alert">{{ e }}</p>
+    }
+
+    <label class="cx-champ">
+      <span>E-mail</span>
+      <input type="email" name="email" [(ngModel)]="email" autocomplete="username" required autofocus />
+    </label>
+    <label class="cx-champ">
+      <span>Mot de passe</span>
+      <span class="cx-mdp">
+        <input [type]="voirMotDePasse() ? 'text' : 'password'" name="motDePasse" [(ngModel)]="motDePasse"
+          autocomplete="current-password" required />
+        <button type="button" (click)="voirMotDePasse.set(!voirMotDePasse())"
+          [attr.aria-label]="voirMotDePasse() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">
+          <app-icone nom="oeil" />
+        </button>
+      </span>
+    </label>
+
+    <button type="submit" class="cx-bouton" [disabled]="enCours()">
+      {{ enCours() ? 'Connexion…' : 'Se connecter' }}
+      <app-icone nom="fleche-droite" />
+    </button>
+
+    <a class="cx-site" routerLink="/">← Retour au site</a>
+  </form>
+</main>

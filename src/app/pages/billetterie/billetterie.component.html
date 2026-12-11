@@ -1,0 +1,67 @@
+<app-en-tete-page
+  image="images/billet-avion.jpg"
+  surtitre="Billetterie · Hôtels · Visa"
+  titre="Chaque destination devient"
+  accent="plus accessible."
+  texte="Professionnels, personnels ou spirituels : nous vous accompagnons dans tous vos projets de voyage, de la réservation du billet à l’organisation complète du séjour.">
+  <a class="bouton" [routerLink]="contenu.liens.reservationBilletterie" appMagnetique>
+    <span class="bouton-texte"><span>Réserver</span></span>
+    <app-icone nom="fleche" />
+  </a>
+  <a class="bouton bouton-contour" [href]="contenu.lienWhatsapp('Bonjour, je souhaite réserver un billet d’avion.')"
+    target="_blank" rel="noopener" appMagnetique>
+    <span class="bouton-texte"><span>Demander un devis</span></span>
+  </a>
+</app-en-tete-page>
+
+<section class="section intro">
+  <div class="conteneur">
+    <p class="surtitre" appApparition>Voyagez en confiance</p>
+    <p class="manifeste" appTexteDecoupe="lecture">
+      De la réservation de billets d’avion à l’organisation complète de votre séjour, en passant par l’assistance
+      visa et la réservation d’hébergements, notre équipe veille à vous offrir une expérience fluide, sécurisée et
+      sans stress.
+    </p>
+  </div>
+</section>
+
+<section class="services">
+  <div class="conteneur">
+    @for (s of contenu.servicesBilletterie; track s.titre; let i = $index; let pair = $even) {
+      <article class="service" [class.inverse]="!pair">
+        <div class="service-image" appApparition="rideau" data-curseur="Voir">
+          <img [src]="s.image" [alt]="s.titre" loading="lazy" [appParallaxe]="10" />
+        </div>
+        <div class="service-texte">
+          <span class="service-numero" appApparition="fondu">0{{ i + 1 }}</span>
+          <h2 appTexteDecoupe="lignes">{{ s.titre }}</h2>
+          <p appApparition>{{ s.texte }}</p>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="bandeau-section section-nuit">
+  <app-bandeau-defilant [mots]="mots" variante="or" />
+</section>
+
+<section class="section">
+  <div class="conteneur reserver">
+    <h2 class="titre-section" appTexteDecoupe="lignes">Prêt pour un voyage <em>inoubliable</em>&nbsp;?</h2>
+    <div appApparition>
+      <p class="texte-intro">Pensez Hidjra Voyages. Dites-nous où vous allez, nous nous occupons du reste.</p>
+      <div class="groupe-boutons">
+        <a class="bouton bouton-sombre" [routerLink]="contenu.liens.reservationBilletterie" appMagnetique>
+          <span class="bouton-texte"><span>Réservez</span></span>
+          <app-icone nom="fleche" />
+        </a>
+        <a class="bouton bouton-whatsapp" [href]="contenu.lienWhatsapp('Bonjour, je souhaite réserver un voyage.')"
+          target="_blank" rel="noopener" appMagnetique>
+          <app-icone nom="whatsapp" />
+          <span class="bouton-texte"><span>WhatsApp</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

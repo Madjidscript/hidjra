@@ -1,0 +1,228 @@
+:host {
+  display: block;
+}
+
+.cx {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px;
+  background: radial-gradient(90% 70% at 50% 0%, var(--nuit-3) 0%, var(--nuit) 65%);
+  overflow: hidden;
+
+  * {
+    cursor: auto;
+  }
+
+  a,
+  button {
+    cursor: pointer;
+  }
+
+  input {
+    cursor: text;
+  }
+}
+
+/* ------------------------------------------------------------------ décor */
+.cx-decor {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.cx-orbite {
+  position: absolute;
+  border: 1px solid rgba(11, 192, 247, 0.18);
+  border-radius: 50%;
+
+  &.o1 {
+    width: min(560px, 120vw);
+    aspect-ratio: 1;
+  }
+
+  &.o2 {
+    width: min(820px, 170vw);
+    aspect-ratio: 1;
+    border-color: rgba(11, 192, 247, 0.1);
+  }
+
+  &.o3 {
+    width: min(1100px, 230vw);
+    aspect-ratio: 1;
+    border-color: rgba(11, 192, 247, 0.06);
+  }
+}
+
+/* L'avion tourne sur la première orbite */
+.cx-avion {
+  position: absolute;
+  width: min(560px, 120vw);
+  aspect-ratio: 1;
+
+  app-icone {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 28px;
+    height: 28px;
+    color: var(--accent);
+    transform: translateX(-50%) rotate(45deg);
+    filter: drop-shadow(0 0 12px rgba(11, 192, 247, 0.8));
+  }
+}
+
+/* ------------------------------------------------------------------ carte */
+.cx-carte {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  width: min(420px, 100%);
+  padding: clamp(26px, 5vw, 40px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.6);
+  color: var(--encre);
+
+  h1 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+}
+
+.cx-logo {
+  width: 74px;
+  height: auto;
+}
+
+.cx-surtitre {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bleu);
+}
+
+.cx-texte {
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: var(--texte-doux);
+}
+
+.cx-erreur {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(217, 58, 58, 0.09);
+  color: #a32525;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.cx-champ {
+  display: grid;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+
+  input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #dbe3ec;
+    border-radius: 14px;
+    background: #fff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--encre);
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: var(--bleu);
+      box-shadow: 0 0 0 4px rgba(2, 110, 185, 0.12);
+    }
+  }
+}
+
+.cx-mdp {
+  position: relative;
+
+  input {
+    padding-right: 48px;
+  }
+
+  button {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--texte-doux);
+    transform: translateY(-50%);
+
+    app-icone {
+      width: 18px;
+      height: 18px;
+    }
+
+    &:hover {
+      color: var(--bleu);
+    }
+  }
+}
+
+.cx-bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bleu);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 16px 34px -14px rgba(2, 110, 185, 0.8);
+  transition: background 0.3s, transform 0.2s;
+
+  app-icone {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--nuit);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+}
+
+.cx-site {
+  justify-self: center;
+  font-size: 13px;
+  color: var(--texte-doux);
+
+  &:hover {
+    color: var(--bleu);
+  }
+}

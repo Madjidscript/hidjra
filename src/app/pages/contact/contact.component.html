@@ -1,0 +1,130 @@
+<app-en-tete-page
+  arabe="أهلاً وسهلاً"
+  surtitre="Contact"
+  titre="Parlons de"
+  accent="votre voyage."
+  texte="Pour toute demande sur l’agence ou nos formules, nos équipes sont à votre écoute et auront le plaisir de répondre à vos questions." />
+
+<section class="section">
+  <div class="conteneur grille">
+    <!-- ------------------------------------------------------------ coordonnées -->
+    <div class="coordonnees" appCascade=".bloc" [cascadeEcart]="0.1">
+      <div class="bloc" [appInclinaison]="4">
+        <span class="bloc-icone"><app-icone nom="telephone" /></span>
+        <h2>Téléphone</h2>
+        @for (t of contenu.agence.telephones; track t) {
+          <a [href]="'tel:' + t.replaceAll(' ', '')" class="lien-souligne">{{ t }}</a>
+        }
+      </div>
+      <div class="bloc" [appInclinaison]="4">
+        <span class="bloc-icone"><app-icone nom="email" /></span>
+        <h2>E-mail</h2>
+        <a [href]="'mailto:' + contenu.agence.email" class="lien-souligne">{{ contenu.agence.email }}</a>
+      </div>
+      <div class="bloc" [appInclinaison]="4">
+        <span class="bloc-icone"><app-icone nom="horloge" /></span>
+        <h2>Horaires</h2>
+        @for (h of contenu.agence.horaires; track h.jours) {
+          <p class="horaire"><span>{{ h.jours }}</span><strong>{{ h.heures }}</strong></p>
+        }
+      </div>
+      <div class="bloc" [appInclinaison]="4">
+        <span class="bloc-icone"><app-icone nom="lieu" /></span>
+        <h2>Adresse</h2>
+        <p>{{ contenu.agence.adresse }}</p>
+        <p>{{ contenu.agence.ville }}</p>
+      </div>
+      <div class="bloc bloc-reseaux">
+        <h2>Nous suivre</h2>
+        <div class="reseaux">
+          @for (r of contenu.agence.reseaux; track r.nom) {
+            <a [href]="r.lien" target="_blank" rel="noopener" appMagnetique>
+              <app-icone [nom]="r.nom.toLowerCase()" /> {{ r.nom }}
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- ------------------------------------------------------------ formulaire -->
+    <form class="formulaire" appApparition="droite" (ngSubmit)="envoyer()">
+      <input class="piege" type="text" name="siteWeb" tabindex="-1" autocomplete="off" aria-hidden="true" [(ngModel)]="piege" />
+      <p class="surtitre">Écrivez-nous</p>
+      <h2 class="formulaire-titre">Votre <em>message</em></h2>
+
+      @if (reference(); as ref) {
+        <div class="reussite" role="status">
+          <span class="reussite-signe"><app-icone nom="check" /></span>
+          <p class="reussite-titre">Message bien reçu.</p>
+          <p>Référence <strong>{{ ref }}</strong>. Un conseiller vous répond très vite.</p>
+          <button type="button" class="bouton bouton-contour-sombre" (click)="nouveauMessage()">
+            <span class="bouton-texte"><span>Écrire un autre message</span></span>
+          </button>
+        </div>
+      } @else {
+      <fieldset class="sujets">
+        <legend class="visuellement-cache">Sujet</legend>
+        @for (s of sujets; track s) {
+          <label class="sujet" [class.actif]="message.sujet === s">
+            <input type="radio" name="sujet" [value]="s" [(ngModel)]="message.sujet" />
+            {{ s }}
+          </label>
+        }
+      </fieldset>
+
+      <div class="champ">
+        <input id="nom" name="nom" placeholder=" " required [(ngModel)]="message.nom" autocomplete="name" />
+        <label for="nom">Nom et prénoms *</label>
+      </div>
+      <div class="champs-duo">
+        <div class="champ">
+          <input id="tel" name="telephone" type="tel" placeholder=" " [(ngModel)]="message.telephone" autocomplete="tel" />
+          <label for="tel">Téléphone</label>
+        </div>
+        <div class="champ">
+          <input id="email" name="email" type="email" placeholder=" " [(ngModel)]="message.email" autocomplete="email" />
+          <label for="email">E-mail</label>
+        </div>
+      </div>
+      <div class="champ">
+        <textarea id="texte" name="texte" rows="5" placeholder=" " required [(ngModel)]="message.texte"></textarea>
+        <label for="texte">Votre message *</label>
+      </div>
+
+      @if (erreur(); as e) {
+        <p class="erreur" role="alert">{{ e }}</p>
+      }
+
+      <div class="groupe-boutons">
+        <button type="submit" class="bouton" [disabled]="envoiEnCours()" [attr.aria-busy]="envoiEnCours()" appMagnetique>
+          <span class="bouton-texte"><span>{{ envoiEnCours() ? 'Envoi…' : 'Envoyer le message' }}</span></span>
+          <app-icone nom="avion" />
+        </button>
+        <button type="button" class="bouton bouton-whatsapp" (click)="envoyerWhatsapp()" appMagnetique>
+          <app-icone nom="whatsapp" />
+          <span class="bouton-texte"><span>WhatsApp</span></span>
+        </button>
+        <button type="button" class="bouton bouton-contour-sombre" (click)="envoyerEmail()" appMagnetique>
+          <span class="bouton-texte"><span>Par e-mail</span></span>
+        </button>
+      </div>
+      }
+    </form>
+  </div>
+</section>
+
+<section class="carte-section">
+  <div class="conteneur">
+    <div class="carte" appApparition="rideau">
+      <iframe [src]="carte" title="Hidjra Voyages, Riviera 3, Cocody, Abidjan" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="carte-etiquette">
+        <app-icone nom="lieu" />
+        <div>
+          <strong>Hidjra Voyages</strong>
+          <span>{{ contenu.agence.adresse }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

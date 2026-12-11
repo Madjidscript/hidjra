@@ -1,0 +1,140 @@
+<app-en-tete-page
+  arabe="عمرة"
+  surtitre="Oumra · Décembre & Ramadan"
+  titre="La Oumra,"
+  accent="en toute sérénité."
+  texte="Nous mettons tout en œuvre, par la grâce d’Allah, pour la satisfaction de nos pèlerins, avec une assistance de proximité, notamment durant les périodes de décembre et du Ramadan.">
+  <div decor class="decor-oumra" aria-hidden="true">
+    <div class="ciel">
+      @for (e of etoiles; track $index) {
+        <i [style.left.%]="e.x" [style.top.%]="e.y" [style.animation-duration.s]="e.t" [class.grande]="e.g"></i>
+      }
+    </div>
+    <svg class="lune" viewBox="0 0 200 200">
+      <defs>
+        <radialGradient id="lueur-lune">
+          <stop offset="0" stop-color="#f1d08a" stop-opacity=".55" />
+          <stop offset="1" stop-color="#f1d08a" stop-opacity="0" />
+        </radialGradient>
+        <mask id="masque-croissant">
+          <rect width="200" height="200" fill="#fff" />
+          <circle cx="128" cy="82" r="56" fill="#000" />
+        </mask>
+      </defs>
+      <circle cx="100" cy="100" r="98" fill="url(#lueur-lune)" />
+      <circle cx="100" cy="100" r="62" fill="#f1d08a" mask="url(#masque-croissant)" />
+    </svg>
+    @for (l of lanternes; track $index) {
+      <div class="lanterne" [style.left.%]="l.x" [style.--longueur.px]="l.longueur" [style.--taille]="l.taille">
+        <span class="fil"></span>
+        <svg viewBox="0 0 60 110">
+          <path class="l-cadre" d="M22 4h16l-2 10H24zM16 14h28l8 18H8zM8 32h44v44c0 8-10 16-22 16S8 84 8 76z" />
+          <path class="l-verre" d="M14 38h32v36c0 6-7 11-16 11s-16-5-16-11z" />
+          <path class="l-motif" d="M30 40v42M14 56h32M20 40l20 40M40 40 20 80" />
+          <path class="l-cadre" d="M24 92h12l-6 14z" />
+        </svg>
+      </div>
+    }
+  </div>
+
+  <a class="bouton" [routerLink]="contenu.liens.inscriptionOumra" appMagnetique>
+    <span class="bouton-texte"><span>Inscription</span></span>
+    <app-icone nom="fleche" />
+  </a>
+  <a class="bouton bouton-contour" [href]="contenu.liens.suiviInscription" target="_blank" rel="noopener" appMagnetique>
+    <span class="bouton-texte"><span>Suivre mon inscription</span></span>
+  </a>
+</app-en-tete-page>
+
+<!-- =================================================================== PROGRAMME -->
+<section class="section programme">
+  <div class="conteneur programme-grille">
+    <div>
+      <p class="surtitre" appApparition>Programme</p>
+      <h2 class="titre-section" appTexteDecoupe="lignes">Deux saisons, <em>une même ferveur</em>.</h2>
+    </div>
+    <div class="saisons" appApparition>
+      <article class="saison">
+        <span class="saison-icone"><app-icone nom="calendrier" /></span>
+        <h3>Oumra de décembre</h3>
+        <p>{{ contenu.oumra.decembre }}</p>
+      </article>
+      <article class="saison saison-ramadan">
+        <span class="saison-icone"><app-icone nom="croissant" /></span>
+        <h3>Oumra du Ramadan</h3>
+        <p>{{ contenu.oumra.ramadan }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== FORMULES -->
+<section class="section section-sable-2">
+  <div class="conteneur">
+    <div class="entete">
+      <p class="surtitre" appApparition>Nos formules</p>
+      <h2 class="titre-section" appTexteDecoupe="lignes">Choisissez votre <em>Oumra</em>.</h2>
+    </div>
+    <app-formules [groupes]="groupes" [avecLien]="false" />
+  </div>
+</section>
+
+<!-- =================================================================== DOSSIER -->
+<section class="section">
+  <div class="conteneur dossier">
+    <div>
+      <p class="surtitre" appApparition>Documents à fournir</p>
+      <h2 class="titre-bloc" appTexteDecoupe="lignes">Votre dossier</h2>
+      <app-liste-cochee [elements]="contenu.documentsOumra" />
+    </div>
+    <div>
+      <p class="surtitre" appApparition>Vaccinations obligatoires</p>
+      <h2 class="titre-bloc" appTexteDecoupe="lignes">Votre santé</h2>
+      <app-liste-cochee [elements]="contenu.vaccinsOumra" />
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== PRESTATIONS + VISA SIMPLE -->
+<section class="section section-nuit">
+  <div class="conteneur">
+    <div class="entete">
+      <p class="surtitre" appApparition>Nos prestations</p>
+      <h2 class="titre-section" appTexteDecoupe="lignes">Ce qui est <em>inclus</em>.</h2>
+    </div>
+    <app-prestations [prestations]="contenu.prestationsOumra" />
+    <p class="note" appApparition>
+      Restauration : petit déjeuner pour la formule Standard, buffet ouvert pour la formule Confort.
+    </p>
+
+    <div class="visa" appApparition [appInclinaison]="5">
+      <div>
+        <p class="surtitre">Offre visa Oumra simple</p>
+        <h3>Vous voyagez par vos propres moyens&nbsp;?</h3>
+        <p>Nous nous occupons de votre visa Oumra. Il suffit de :</p>
+      </div>
+      <ul>
+        <li><app-icone nom="visa" /> Un passeport valide au moins un an</li>
+        <li><app-icone nom="document" /> 01 photo d’identité</li>
+      </ul>
+      <a class="bouton" [href]="contenu.lienWhatsapp('Bonjour, je souhaite l’offre visa Oumra simple.')" target="_blank"
+        rel="noopener" appMagnetique>
+        <span class="bouton-texte"><span>Demander mon visa</span></span>
+        <app-icone nom="fleche" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== ÉDITIONS -->
+<section class="section">
+  <div class="conteneur">
+    <div class="entete">
+      <p class="surtitre" appApparition>Éditions précédentes</p>
+      <h2 class="titre-section" appTexteDecoupe="lignes">Le Ramadan <em>à La Mecque</em>.</h2>
+    </div>
+    <app-editions [editions]="contenu.editionsOumra" />
+  </div>
+</section>
+
+<app-appel-action />

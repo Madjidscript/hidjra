@@ -1,0 +1,437 @@
+/* =============================================================================
+   Hidjra Voyages — styles globaux
+   Charte du logo : le bleu et le cyan de l'avion et de son orbite, le noir de la
+   Kaaba avec sa bande dorée, l'orange du nom de l'agence. Typographie : Poppins.
+   ============================================================================= */
+
+:root {
+  /* Bleus du logo (#0060A8 → #00C0F0) */
+  --nuit: #041a36;
+  --nuit-2: #072a52;
+  --nuit-3: #0b3a70;
+  --bleu: #026eb9;
+  --ciel: #0bc0f7;
+  /* Accent principal : le cyan de l'orbite de l'avion */
+  --accent: #0bc0f7;
+  --accent-clair: #7fdcff;
+  --accent-fonce: #026eb9;
+  /* Orange du nom de l'agence, et or de la bande de la Kaaba (touches) */
+  --orange: #f28a1e;
+  --kiswa: #d9a441;
+  /* Fonds clairs légèrement bleutés */
+  --sable: #f4f8fc;
+  --sable-2: #e6f0fa;
+  --encre: #071a33;
+  --texte-doux: #56677d;
+  --vert: #12924f;
+  --whatsapp: #25d366;
+
+  --police-titre: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --police-texte: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --police-arabe: 'Amiri', 'Traditional Arabic', serif;
+
+  --largeur: 1280px;
+  --marge: clamp(20px, 5vw, 56px);
+  --rayon: 22px;
+  --rayon-petit: 14px;
+  --en-tete: 84px;
+  --ombre: 0 30px 80px -30px rgba(6, 24, 43, 0.35);
+  --sortie: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+}
+
+html.defilement-bloque,
+html.defilement-bloque body {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--encre);
+  background: var(--sable);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+
+  /* Le mot mis en valeur : Poppins fin et penché, aux couleurs du logo */
+  em {
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: -0.03em;
+  }
+}
+
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--nuit);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Curseur maison (ordinateur) : la flèche du système s'efface, sauf dans les champs de saisie */
+html.curseur-maison,
+html.curseur-maison a,
+html.curseur-maison button {
+  cursor: none;
+}
+
+/* ------------------------------------------------------------------ défilement amorti (ScrollSmoother) */
+#lisseur-cadre {
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ mise en page */
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur);
+  margin-inline: auto;
+  padding-inline: var(--marge);
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(80px, 10vw, 140px);
+}
+
+.section-nuit {
+  background: var(--nuit);
+  color: #fff;
+}
+
+.section-sable-2 {
+  background: var(--sable-2);
+}
+
+/* Petit titre au-dessus des titres : trait d'or + capitales espacées */
+.surtitre {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 22px;
+
+  &::before {
+    content: '';
+    width: 38px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .section-nuit &,
+  .sur-nuit & {
+    color: var(--orange);
+  }
+}
+
+.titre-section {
+  font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+  max-width: 16ch;
+
+  em {
+    font-style: italic;
+    color: var(--accent-fonce);
+  }
+
+  .section-nuit & em,
+  .sur-nuit & em {
+    color: var(--accent-clair);
+  }
+}
+
+.texte-intro {
+  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+  color: var(--texte-doux);
+  max-width: 56ch;
+
+  .section-nuit & {
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.arabe {
+  font-family: var(--police-arabe);
+  direction: rtl;
+}
+
+/* ------------------------------------------------------------------ boutons
+   Le texte « roule » au survol : une copie (text-shadow) attend sous la ligne et prend sa place. */
+.bouton {
+  /* Bouton principal : le bleu du site et du logo ; au survol, l'orbite cyan monte et le texte passe en nuit */
+  --fond: var(--bleu);
+  --texte: #fff;
+  --survol: var(--accent);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 58px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: var(--fond);
+  color: var(--texte);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  transition: box-shadow 0.4s var(--sortie);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--survol, #fff);
+    transform: translateY(101%);
+    transition: transform 0.6s var(--sortie);
+  }
+
+  &:hover::before {
+    transform: translateY(0);
+  }
+
+  &:not(.bouton-contour):not(.bouton-sombre):not(.bouton-contour-sombre):not(.bouton-whatsapp):hover {
+    color: var(--nuit);
+  }
+
+  &:hover {
+    box-shadow: 0 18px 40px -16px rgba(11, 192, 247, 0.7);
+  }
+
+  .bouton-texte {
+    display: block;
+    height: 1.5em;
+    line-height: 1.5em;
+    overflow: hidden;
+
+    > span {
+      display: block;
+      text-shadow: 0 1.5em currentColor;
+      transition: transform 0.6s var(--sortie);
+    }
+  }
+
+  &:hover .bouton-texte > span {
+    transform: translateY(-1.5em);
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    transition: transform 0.6s var(--sortie);
+  }
+
+  &:hover svg {
+    transform: translateX(4px) rotate(-45deg);
+  }
+}
+
+.bouton-contour {
+  --fond: transparent;
+  --texte: #fff;
+  --survol: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+
+  &:hover {
+    --texte: var(--nuit);
+    color: var(--nuit);
+    box-shadow: inset 0 0 0 1px #fff;
+  }
+}
+
+.bouton-sombre {
+  --fond: var(--nuit);
+  --texte: #fff;
+  --survol: var(--accent);
+
+  &:hover {
+    color: var(--nuit);
+  }
+}
+
+.bouton-contour-sombre {
+  --fond: transparent;
+  --texte: var(--nuit);
+  --survol: var(--nuit);
+  box-shadow: inset 0 0 0 1px rgba(6, 24, 43, 0.3);
+
+  &:hover {
+    color: #fff;
+  }
+}
+
+.bouton-whatsapp {
+  --fond: var(--whatsapp);
+  --texte: #06311a;
+  --survol: #fff;
+}
+
+.groupe-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Lien souligné qui se dessine au survol */
+.lien-souligne {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.5s var(--sortie);
+
+  &:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* ------------------------------------------------------------------ texte découpé (SplitText) */
+.ligne-decoupee {
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* Le masque ne coupe qu'en haut et en bas : un long mot ne doit jamais être rogné à droite. */
+.ligne-decoupee-mask {
+  overflow: visible !important;
+  clip-path: inset(-0.25em -100vw 0 -100vw);
+}
+
+/* ------------------------------------------------------------------ grain de pellicule, très léger */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 9000;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1s steps(6) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-4%, 3%); }
+  40% { transform: translate(3%, -5%); }
+  60% { transform: translate(-6%, -2%); }
+  80% { transform: translate(5%, 4%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ------------------------------------------------------------------ transitions entre pages (View Transitions)
+   L'ancienne page recule et s'assombrit, la nouvelle monte derrière un rideau. L'en-tête ne bouge pas. */
+::view-transition-old(root) {
+  animation: page-recule 0.7s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: page-monte 0.9s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+::view-transition-group(en-tete) {
+  animation: none;
+}
+
+@keyframes page-recule {
+  to {
+    transform: scale(0.94) translateY(-3%);
+    filter: brightness(0.35);
+  }
+}
+
+@keyframes page-monte {
+  from {
+    clip-path: inset(100% 0 0 0 round 40px 40px 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+  }
+}
+
+/* ------------------------------------------------------------------ mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .grain {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ utilitaires */
+.visuellement-cache {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -1,0 +1,57 @@
+<div class="scene section-nuit">
+  <div class="ciel" aria-hidden="true">
+    @for (e of etoiles; track $index) {
+      <i [style.left.%]="e.x" [style.top.%]="e.y" [style.animation-duration.s]="e.t"></i>
+    }
+  </div>
+
+  <div class="conteneur entete">
+    <p class="surtitre">De la préinscription au retour</p>
+    <h2 class="titre-section">{{ titre() }}</h2>
+  </div>
+
+  <div class="carte-trajet" aria-hidden="true">
+    <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid meet">
+      <path class="trajet-fond" d="M60 320 C 300 330, 420 120, 640 150 S 860 50, 900 90 C 980 140, 1060 150, 1130 220" />
+      <path id="trajet" class="trajet" d="M60 320 C 300 330, 420 120, 640 150 S 860 50, 900 90 C 980 140, 1060 150, 1130 220" />
+      <path class="retour" d="M1130 220 C 1010 350, 420 372, 60 320" />
+
+      <g class="escale">
+        <circle cx="60" cy="320" r="18" class="halo" />
+        <circle cx="60" cy="320" r="6" />
+        <text x="60" y="362" text-anchor="middle">Abidjan</text>
+      </g>
+      <g class="escale">
+        <circle cx="900" cy="90" r="18" class="halo" />
+        <circle cx="900" cy="90" r="6" />
+        <text x="900" y="56" text-anchor="middle">Médine</text>
+      </g>
+      <g class="escale">
+        <circle cx="1130" cy="220" r="22" class="halo" />
+        <circle cx="1130" cy="220" r="7" />
+        <text x="1130" y="268" text-anchor="middle">La Mecque</text>
+      </g>
+
+      <g class="avion">
+        <!-- Vu du dessus, le nez pointe vers +x : la rotation suit la tangente du trajet -->
+        <path d="M22 -3 L-4 -3 L-14 -18 L-20 -18 L-14 -3 L-24 -3 L-29 -10 L-33 -10 L-30 0 L-33 10 L-29 10 L-24 3 L-14 3 L-20 18 L-14 18 L-4 3 L22 3 Q30 0 22 -3Z" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="fenetre">
+    <ol class="piste">
+      @for (e of etapes(); track e.numero) {
+        <li class="etape">
+          <span class="etape-numero">{{ e.numero }}</span>
+          <h3>{{ e.titre }}</h3>
+          <p>{{ e.texte }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+
+  <div class="conteneur jauge" aria-hidden="true">
+    <span class="jauge-remplie"></span>
+  </div>
+</div>

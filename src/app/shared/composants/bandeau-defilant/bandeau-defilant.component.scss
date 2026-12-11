@@ -1,0 +1,46 @@
+:host {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.3em;
+  font-family: var(--police-titre);
+  font-size: clamp(2.6rem, 7vw, 6.4rem);
+  line-height: 1.1;
+  user-select: none;
+}
+
+.piste {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.groupe {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.mot {
+  padding-inline: 0.42em;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.separateur {
+  width: 0.38em;
+  height: 0.38em;
+  flex: none;
+  fill: var(--accent);
+}
+
+/* Le trait prend la couleur du composant (color du parent) ; le remplissage seul devient transparent */
+:host(.contour) .mot {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.2px currentColor;
+  font-style: italic;
+}
+
+:host(.or) .mot {
+  color: var(--accent-clair);
+  font-style: italic;
+}

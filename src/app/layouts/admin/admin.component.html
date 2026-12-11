@@ -1,0 +1,49 @@
+<div class="admin" [class.menu-ouvert]="menuOuvert()">
+  <aside class="admin-cote">
+    <a routerLink="/admin" class="admin-marque">
+      <img src="images/logo.png" alt="" width="125" height="105" />
+      <span>Hidjra Voyages<small>Administration</small></span>
+    </a>
+
+    <nav class="admin-menu" aria-label="Administration">
+      @for (groupe of menu; track groupe.titre) {
+        <p class="admin-menu-titre">{{ groupe.titre }}</p>
+        @for (e of groupe.entrees; track e.lien) {
+          <a class="admin-lien" [routerLink]="e.lien" routerLinkActive="actif"
+            [routerLinkActiveOptions]="{ exact: !!e.exact }">
+            <app-icone [nom]="e.icone" />
+            {{ e.libelle }}
+          </a>
+        }
+      }
+    </nav>
+
+    <a class="admin-voir-site" href="/" target="_blank" rel="noopener">
+      <app-icone nom="oeil" /> Voir le site
+    </a>
+  </aside>
+
+  <div class="admin-voile" (click)="menuOuvert.set(false)" aria-hidden="true"></div>
+
+  <div class="admin-corps">
+    <header class="admin-entete">
+      <button type="button" class="admin-burger" (click)="menuOuvert.set(!menuOuvert())" aria-label="Ouvrir le menu">
+        <app-icone nom="menu" />
+      </button>
+      <div class="admin-entete-espace"></div>
+      @if (auth.utilisateur(); as u) {
+        <div class="admin-moi">
+          <span class="admin-avatar">{{ initiales() }}</span>
+          <span class="admin-moi-texte">{{ u.nom }}<small>{{ u.email }}</small></span>
+        </div>
+      }
+      <button type="button" class="a-bouton a-bouton-discret" (click)="auth.deconnecter()">
+        <app-icone nom="sortie" /> <span class="cache-mobile">Déconnexion</span>
+      </button>
+    </header>
+
+    <main class="admin-travail">
+      <router-outlet />
+    </main>
+  </div>
+</div>

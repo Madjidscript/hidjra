@@ -1,0 +1,288 @@
+:host {
+  display: block;
+}
+
+/* ------------------------------------------------------------------ onglets */
+.onglets {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 6px;
+  margin-bottom: 48px;
+  border-radius: 999px;
+  background: rgba(6, 24, 43, 0.06);
+  border: 1px solid rgba(6, 24, 43, 0.08);
+
+  :host-context(.section-nuit) & {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  button {
+    position: relative;
+    z-index: 1;
+    min-width: 140px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    transition: opacity 0.4s, color 0.4s;
+
+    &.actif {
+      opacity: 1;
+      color: var(--nuit);
+    }
+  }
+}
+
+.pastille {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc((100% - 12px) / var(--nombre));
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 10px 30px -10px rgba(11, 192, 247, 0.8);
+  transform: translateX(calc(var(--index) * 100%));
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ------------------------------------------------------------------ cartes */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: clamp(18px, 2.4vw, 30px);
+  perspective: 1400px;
+}
+
+.carte {
+  --reflet-x: 50%;
+  --reflet-y: 50%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--rayon);
+  background: #fff;
+  color: var(--encre);
+  box-shadow: var(--ombre);
+  overflow: hidden;
+  transition: box-shadow 0.5s var(--sortie);
+
+  &:hover {
+    box-shadow: 0 40px 90px -30px rgba(6, 24, 43, 0.5);
+  }
+
+  &:hover .carte-image img {
+    transform: scale(1.08);
+  }
+}
+
+/* La carte VIP : un liseré d'or qui tourne autour d'elle */
+@property --angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.carte.vedette {
+  background: var(--nuit-2);
+  color: #fff;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(from var(--angle), transparent 0 60%, var(--accent-clair) 75%, var(--accent) 85%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: tourne 4s linear infinite;
+    pointer-events: none;
+  }
+
+  .carte-accroche,
+  .carte-chambres,
+  .carte-prix {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .carte-prix strong {
+    color: var(--accent-clair);
+  }
+
+  .lits i {
+    background: var(--accent);
+  }
+
+  .carte-lien {
+    color: var(--accent-clair);
+  }
+}
+
+@keyframes tourne {
+  to {
+    --angle: 360deg;
+  }
+}
+
+.carte-image {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--sortie);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(6, 24, 43, 0.55));
+  }
+}
+
+.carte-numero {
+  position: absolute;
+  left: 22px;
+  bottom: 16px;
+  z-index: 1;
+  font-family: var(--police-titre);
+  font-size: 15px;
+  color: #fff;
+  letter-spacing: 0.1em;
+}
+
+.carte-badge {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 1;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--nuit);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.carte-corps {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 28px 28px 30px;
+}
+
+.carte-type {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.carte-nom {
+  margin: 10px 0 12px;
+  font-size: 2rem;
+
+  em {
+    font-style: italic;
+  }
+}
+
+.carte-accroche {
+  font-size: 14.5px;
+  color: var(--texte-doux);
+  margin-bottom: 22px;
+}
+
+.carte-chambres {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 26px;
+  font-size: 14px;
+  color: var(--texte-doux);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed rgba(127, 140, 155, 0.3);
+  }
+}
+
+.lits {
+  display: flex;
+  gap: 4px;
+  width: 52px;
+
+  i {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    background: var(--bleu);
+  }
+}
+
+.carte-lien {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bleu);
+
+  app-icone {
+    font-size: 18px;
+    transition: transform 0.5s var(--sortie);
+  }
+
+  &:hover app-icone {
+    transform: translateX(6px);
+  }
+}
+
+/* Reflet qui suit la souris (variables posées par appInclinaison) */
+.reflet {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--reflet-x) var(--reflet-y), rgba(255, 255, 255, 0.22), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.4s;
+
+  .carte:hover & {
+    opacity: 1;
+  }
+}
+
+/* Prix « à partir de », affiché seulement s'il est renseigné dans l'administration */
+.carte-prix {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--texte-doux);
+
+  strong {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--bleu);
+  }
+}

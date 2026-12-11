@@ -1,0 +1,266 @@
+<app-en-tete-page
+  [surtitre]="def().surtitre"
+  [titre]="def().titre"
+  [accent]="def().accent"
+  [texte]="def().texte"
+  [image]="def().image"
+  [arabe]="def().arabe" />
+
+<section class="section inscription">
+  <div class="conteneur grille">
+    <!-- ------------------------------------------------------------ colonne d'aide -->
+    <aside class="cote">
+      <p class="surtitre">À préparer</p>
+      <ul class="a-preparer">
+        @for (p of def().aPreparer; track p) {
+          <li><span class="puce"><app-icone nom="check" /></span>{{ p }}</li>
+        }
+      </ul>
+
+      <div class="aide">
+        <p class="aide-titre">Besoin d’aide pour remplir ?</p>
+        <p>Un conseiller vous accompagne au téléphone ou sur WhatsApp.</p>
+        @for (t of contenu.agence.telephones.slice(1); track t) {
+          <a class="aide-lien" [href]="'tel:' + t.replaceAll(' ', '')"><app-icone nom="telephone" /> {{ t }}</a>
+        }
+        <a class="aide-lien" [href]="contenu.lienWhatsapp('Bonjour, j’ai besoin d’aide pour mon inscription.')" target="_blank" rel="noopener">
+          <app-icone nom="whatsapp" /> Écrire sur WhatsApp
+        </a>
+      </div>
+
+      @if (def().cle !== 'billet') {
+        <a class="suivi" [href]="contenu.liens.suiviInscription" target="_blank" rel="noopener">
+          <span>Déjà inscrit ?<strong>Suivre mon dossier</strong></span>
+          <app-icone nom="fleche" />
+        </a>
+      }
+    </aside>
+
+    <!-- ------------------------------------------------------------ formulaire -->
+    <div class="carte-formulaire">
+      @if (ferme() && !envoye()) {
+        <div class="ferme" role="status">
+          <span class="ferme-icone"><app-icone nom="calendrier" /></span>
+          <h2>Les demandes en ligne sont fermées pour le moment.</h2>
+          <p>
+            {{ def().objet }} : la prochaine ouverture sera annoncée ici. En attendant, un conseiller répond à
+            toutes vos questions au téléphone ou sur WhatsApp.
+          </p>
+          <div class="actions">
+            <a class="bouton bouton-whatsapp" [href]="contenu.lienWhatsapp('Bonjour, je souhaite des informations : ' + def().objet + '.')"
+              target="_blank" rel="noopener" appMagnetique>
+              <app-icone nom="whatsapp" /><span class="bouton-texte"><span>Écrire sur WhatsApp</span></span>
+            </a>
+            @if (contenu.agence.telephones[0]; as t) {
+              <a class="bouton bouton-contour-sombre" [href]="'tel:' + t.replaceAll(' ', '')">
+                <span class="bouton-texte"><span>Appeler le {{ t }}</span></span>
+              </a>
+            }
+          </div>
+        </div>
+      } @else if (!envoye()) {
+        <div class="progression" [style.--avance]="avance()" aria-hidden="true">
+          <div class="progression-piste">
+            <span class="progression-remplie"></span>
+            <span class="progression-avion"><app-icone nom="avion" /></span>
+          </div>
+        </div>
+        <ol class="etapes">
+          @for (e of def().etapes; track e.titre; let i = $index) {
+            <li [class.faite]="i < etape()" [class.courante]="i === etape()">
+              <button type="button" [disabled]="i > etape()" (click)="aller(i)" [attr.aria-current]="i === etape() ? 'step' : null">
+                <span class="pastille">
+                  @if (i < etape()) {
+                    <app-icone nom="check" />
+                  } @else {
+                    {{ i + 1 }}
+                  }
+                </span>
+                <span class="etape-nom">{{ e.titre }}</span>
+              </button>
+            </li>
+          }
+          <li [class.courante]="enVerification()">
+            <button type="button" disabled>
+              <span class="pastille">{{ nombreEtapes() }}</span>
+              <span class="etape-nom">Vérification</span>
+            </button>
+          </li>
+        </ol>
+
+        <form class="panneau" novalidate (ngSubmit)="enVerification() ? envoyer() : suivant()">
+          <!-- Champ piège : invisible pour un humain, rempli par les robots (voir le back-end). -->
+          <input class="piege" type="text" name="siteWeb" tabindex="-1" autocomplete="off" aria-hidden="true"
+            [(ngModel)]="piege" />
+          @if (!enVerification()) {
+            @let e = def().etapes[etape()];
+            <p class="panneau-compte">Étape {{ etape() + 1 }} sur {{ nombreEtapes() }}</p>
+            <h2 class="panneau-titre">
+              <span class="panneau-icone"><app-icone [nom]="e.icone" /></span>
+              {{ e.titre }}
+            </h2>
+
+            <div class="grille-champs">
+              @for (c of champsVisibles(etape()); track c.cle) {
+                @switch (c.type) {
+                  @case ('choix') {
+                    <div class="groupe-choix" [class.large]="c.large" [class.en-erreur]="erreurs()[c.cle]"
+                      role="radiogroup" [attr.aria-label]="c.libelle">
+                      <p class="groupe-libelle">{{ c.libelle }}@if (c.requis) { *}</p>
+                      <div class="options">
+                        @for (o of c.options; track o) {
+                          <button type="button" class="option" role="radio" [attr.aria-checked]="valeurs[c.cle] === o"
+                            [class.actif]="valeurs[c.cle] === o" (click)="choisir(c.cle, o)">
+                            <span class="option-rond"></span>{{ o }}
+                          </button>
+                        }
+                      </div>
+                      @if (erreurs()[c.cle]; as m) {
+                        <p class="message-erreur" role="alert">{{ m }}</p>
+                      }
+                    </div>
+                  }
+                  @case ('cases') {
+                    <fieldset class="groupe-choix" [class.large]="c.large">
+                      <legend class="groupe-libelle">{{ c.libelle }}</legend>
+                      <div class="options">
+                        @for (o of c.options; track o) {
+                          <label class="option option-case" [class.actif]="coche(c.cle, o)">
+                            <input type="checkbox" [checked]="coche(c.cle, o)" (change)="basculer(c.cle, o)" />
+                            <span class="case-marque"><app-icone nom="check" /></span>{{ o }}
+                          </label>
+                        }
+                      </div>
+                    </fieldset>
+                  }
+                  @case ('zone') {
+                    <div class="champ large" [class.en-erreur]="erreurs()[c.cle]">
+                      <textarea [id]="'f-' + c.cle" [name]="c.cle" rows="3" placeholder=" "
+                        [(ngModel)]="valeurs[c.cle]" (ngModelChange)="modifie(c.cle)"></textarea>
+                      <label [for]="'f-' + c.cle">{{ c.libelle }}@if (c.requis) { *}</label>
+                    </div>
+                  }
+                  @default {
+                    <div class="champ" [class.large]="c.large" [class.champ-date]="c.type === 'date'"
+                      [class.en-erreur]="erreurs()[c.cle]">
+                      <input [id]="'f-' + c.cle" [name]="c.cle" [type]="c.type === 'texte' ? 'text' : c.type"
+                        placeholder=" " [attr.autocomplete]="c.autocomplete ?? 'off'" [attr.aria-invalid]="!!erreurs()[c.cle]"
+                        [(ngModel)]="valeurs[c.cle]" (ngModelChange)="modifie(c.cle)" />
+                      <label [for]="'f-' + c.cle">{{ c.libelle }}@if (c.requis) { *}</label>
+                      @if (erreurs()[c.cle]; as m) {
+                        <p class="message-erreur" role="alert">{{ m }}</p>
+                      }
+                    </div>
+                  }
+                }
+              }
+            </div>
+          } @else {
+            <p class="panneau-compte">Dernière étape</p>
+            <h2 class="panneau-titre">
+              <span class="panneau-icone"><app-icone nom="check" /></span>
+              Vérifiez votre demande
+            </h2>
+            @for (e of def().etapes; track e.titre; let i = $index) {
+              <div class="recap-bloc">
+                <div class="recap-tete">
+                  <h3>{{ e.titre }}</h3>
+                  <button type="button" class="recap-modifier" (click)="aller(i)">Modifier</button>
+                </div>
+                <dl>
+                  @for (c of e.champs; track c.cle) {
+                    @if (estVisible(c)) {
+                      <div>
+                        <dt>{{ c.libelle }}</dt>
+                        <dd>{{ lisible(c) }}</dd>
+                      </div>
+                    }
+                  }
+                </dl>
+              </div>
+            }
+            @if (erreurEnvoi(); as m) {
+              <div class="echec" role="alert">
+                <p class="echec-titre"><app-icone nom="whatsapp" /> {{ m }}</p>
+                <p>
+                  Rien n’est perdu : envoyez la même demande, déjà rédigée, par WhatsApp ou par e-mail.
+                </p>
+                <div class="echec-actions">
+                  <button type="button" class="bouton bouton-whatsapp" (click)="envoyerWhatsapp()">
+                    <app-icone nom="whatsapp" /><span class="bouton-texte"><span>Envoyer sur WhatsApp</span></span>
+                  </button>
+                  <button type="button" class="bouton bouton-contour-sombre" (click)="envoyerEmail()">
+                    <span class="bouton-texte"><span>Par e-mail</span></span>
+                  </button>
+                </div>
+              </div>
+            } @else {
+              <p class="recap-note">
+                Votre demande est transmise directement à l’agence. Vous recevez aussitôt une référence de dossier.
+              </p>
+            }
+          }
+
+          <div class="actions">
+            @if (etape() > 0) {
+              <button type="button" class="bouton-retour" (click)="precedent()">
+                <app-icone nom="fleche-droite" /> Retour
+              </button>
+            }
+            @if (!enVerification()) {
+              <button type="submit" class="bouton" appMagnetique>
+                <span class="bouton-texte"><span>Continuer</span></span>
+                <app-icone nom="fleche-droite" />
+              </button>
+            } @else {
+              <button type="submit" class="bouton" [class.en-cours]="envoiEnCours()" [disabled]="envoiEnCours()"
+                [attr.aria-busy]="envoiEnCours()" appMagnetique>
+                <span class="bouton-texte">
+                  <span>{{ envoiEnCours() ? 'Envoi en cours…' : erreurEnvoi() ? 'Réessayer l’envoi' : 'Envoyer ma demande' }}</span>
+                </span>
+                @if (envoiEnCours()) {
+                  <span class="roue" aria-hidden="true"></span>
+                } @else {
+                  <app-icone nom="avion" />
+                }
+              </button>
+            }
+          </div>
+        </form>
+      } @else {
+        <div class="envoye" role="status">
+          <svg class="envoye-signe" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="envoye-cercle" cx="60" cy="60" r="52" />
+            <path class="envoye-coche" d="M38 62 54 77 84 45" />
+          </svg>
+          <div class="envoye-texte">
+            <h2>Merci{{ nomDemandeur() ? ', ' + nomDemandeur() : '' }}&nbsp;!</h2>
+            @if (reference(); as ref) {
+              <p class="envoye-ref">Référence de votre dossier <strong>{{ ref }}</strong></p>
+              <p>
+                Votre demande « {{ def().objet }} » est bien enregistrée. Un conseiller Hidjra Voyages vous
+                recontacte rapidement. Gardez votre référence : elle facilite le suivi.
+              </p>
+            } @else {
+              <p>
+                Votre demande « {{ def().objet }} » est prête. Envoyez le message ouvert dans WhatsApp ou votre
+                messagerie : un conseiller Hidjra Voyages vous recontacte rapidement.
+              </p>
+            }
+            <div class="actions">
+              @if (reference()) {
+                <button type="button" class="bouton bouton-whatsapp" (click)="envoyerWhatsapp()">
+                  <app-icone nom="whatsapp" /><span class="bouton-texte"><span>Prévenir aussi sur WhatsApp</span></span>
+                </button>
+              }
+              <a class="bouton" routerLink="/" appMagnetique><span class="bouton-texte"><span>Retour à l’accueil</span></span></a>
+              <button type="button" class="bouton bouton-contour-sombre" (click)="recommencer()">
+                <span class="bouton-texte"><span>Nouvelle demande</span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,62 @@
+:host {
+  display: block;
+}
+
+.enveloppe {
+  padding-block: clamp(60px, 8vw, 110px);
+}
+
+.bloc {
+  --lueur-x: 70;
+  --lueur-y: 30;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(56px, 9vw, 130px) clamp(28px, 7vw, 110px);
+  border-radius: 32px;
+  color: #fff;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 60% 80% at 100% 0%, rgba(2, 110, 185, 0.45), transparent 60%),
+    radial-gradient(ellipse 60% 80% at 0% 100%, rgba(232, 116, 42, 0.18), transparent 60%),
+    var(--nuit);
+  display: grid;
+  justify-items: center;
+}
+
+.lueur {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle 360px at calc(var(--lueur-x) * 1%) calc(var(--lueur-y) * 1%), rgba(11, 192, 247, 0.32), transparent 70%);
+}
+
+.arabe {
+  position: relative;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: var(--accent-clair);
+  margin-bottom: 18px;
+}
+
+.titre {
+  position: relative;
+  font-size: clamp(2.4rem, 6.4vw, 5.6rem);
+  font-weight: 600;
+  max-width: 14ch;
+
+  em {
+    font-style: italic;
+    color: var(--accent-clair);
+  }
+}
+
+.texte {
+  position: relative;
+  max-width: 56ch;
+  margin: 26px 0 40px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.groupe-boutons {
+  position: relative;
+  justify-content: center;
+}

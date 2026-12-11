@@ -1,0 +1,52 @@
+<header class="barre" [class.compact]="compact()" [class.cache]="cache()" [class.menu-ouvert]="menuOuvert()">
+  <div class="conteneur interieur">
+    <a class="marque" routerLink="/" aria-label="Hidjra Voyages, accueil">
+      <span class="pastille-logo"><img src="images/logo.png" alt="" width="125" height="105" /></span>
+      <span class="nom">
+        <strong>Hidjra</strong>
+        <small>Voyages · Hadj &amp; Oumra</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      @for (l of liens; track l.route) {
+        <a [routerLink]="l.route" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: l.route === '/' }">
+          <span class="nav-texte"><span>{{ l.libelle }}</span></span>
+        </a>
+      }
+    </nav>
+
+    <div class="actions">
+      <a class="bouton bouton-preinscription" [routerLink]="contenu.liens.preinscriptionHadj" appMagnetique>
+        <span class="bouton-texte"><span>Préinscription Hadj {{ contenu.hadj.annee }}</span></span>
+      </a>
+      <button type="button" class="burger" (click)="basculerMenu()" [attr.aria-expanded]="menuOuvert()"
+        [attr.aria-label]="menuOuvert() ? 'Fermer le menu' : 'Ouvrir le menu'">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu-mobile" [class.ouvert]="menuOuvert()" [attr.aria-hidden]="!menuOuvert()">
+  <nav class="menu-liens" aria-label="Menu">
+    @for (l of liens; track l.route; let i = $index) {
+      <a [routerLink]="l.route" class="menu-ligne" [attr.tabindex]="menuOuvert() ? 0 : -1">
+        <span class="menu-lien">
+          <small>0{{ i + 1 }}</small>{{ l.libelle }}
+        </span>
+      </a>
+    }
+  </nav>
+  <div class="menu-pied">
+    <a [routerLink]="contenu.liens.preinscriptionHadj" class="bouton" [attr.tabindex]="menuOuvert() ? 0 : -1">
+      <span class="bouton-texte"><span>Préinscription Hadj {{ contenu.hadj.annee }}</span></span>
+    </a>
+    <a [href]="'tel:' + contenu.agence.telephones[2].replaceAll(' ', '')" [attr.tabindex]="menuOuvert() ? 0 : -1">
+      <app-icone nom="telephone" /> {{ contenu.agence.telephones[2] }}
+    </a>
+    <a [href]="'mailto:' + contenu.agence.email" [attr.tabindex]="menuOuvert() ? 0 : -1">
+      <app-icone nom="email" /> {{ contenu.agence.email }}
+    </a>
+  </div>
+</div>

@@ -1,0 +1,108 @@
+<div class="a-page-tete">
+  <div>
+    <h1>Comptes</h1>
+    <p>Les membres de l’équipe qui ont accès à cet espace.</p>
+  </div>
+</div>
+
+@if (erreur(); as e) {
+  <p class="a-alerte erreur">{{ e }}</p>
+}
+@if (succes(); as s) {
+  <p class="a-alerte succes"><app-icone nom="check" /> {{ s }}</p>
+}
+
+<div class="co-grille">
+  <div>
+    @if (comptes(); as liste) {
+      <div class="a-table-cadre">
+        <table class="a-table" style="min-width: 560px">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Dernière connexion</th>
+              <th>Accès</th>
+              <th class="a-droite"></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (u of liste; track u.id) {
+              @let moi = u.id === auth.utilisateur()?.id;
+              <tr>
+                <td>
+                  <div class="a-fort">{{ u.nom }} @if (moi) { <span class="a-doux">(vous)</span> }</div>
+                  <div class="a-doux">{{ u.email }}</div>
+                </td>
+                <td class="a-doux">{{ u.derniereConnexion ? (u.derniereConnexion | date: 'dd/MM/yyyy HH:mm') : 'Jamais' }}</td>
+                <td>
+                  <span class="a-badge" [class.actif]="u.actif" [class.inactif]="!u.actif">{{ u.actif ? 'Actif' : 'Désactivé' }}</span>
+                </td>
+                <td class="a-droite" style="white-space: nowrap">
+                  @if (!moi) {
+                    <button type="button" class="a-bouton" (click)="basculer(u)">{{ u.actif ? 'Désactiver' : 'Réactiver' }}</button>
+                    <button type="button" class="a-bouton a-bouton-icone a-bouton-danger" style="margin-left: 6px" (click)="supprimer(u)"
+                      aria-label="Supprimer"><app-icone nom="poubelle" /></button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else if (!erreur()) {
+      <div class="a-chargement"></div>
+    }
+  </div>
+
+  <div>
+    <section class="a-carte">
+      <h2 class="a-carte-titre"><app-icone nom="plus" /> Nouveau compte</h2>
+      <p class="a-carte-sous-titre">Pour un collègue de l’agence.</p>
+      <form (ngSubmit)="creer()" novalidate>
+        @if (erreurNouveau(); as m) {
+          <p class="a-alerte erreur" style="margin: 0">{{ m }}</p>
+        }
+        <div class="a-champ">
+          <label for="n-nom">Nom</label>
+          <input id="n-nom" name="nom" [(ngModel)]="nouveau.nom" autocomplete="off" />
+        </div>
+        <div class="a-champ">
+          <label for="n-email">E-mail</label>
+          <input id="n-email" name="email" type="email" [(ngModel)]="nouveau.email" autocomplete="off" />
+        </div>
+        <div class="a-champ">
+          <label for="n-mdp">Mot de passe provisoire</label>
+          <input id="n-mdp" name="motDePasse" type="text" [(ngModel)]="nouveau.motDePasse" autocomplete="new-password" />
+          <span class="a-aide">8 caractères au moins. La personne le changera ici même.</span>
+        </div>
+        <button type="submit" class="a-bouton a-bouton-principal" [disabled]="creation()">Créer le compte</button>
+      </form>
+    </section>
+
+    <section class="a-carte">
+      <h2 class="a-carte-titre"><app-icone nom="bouclier" /> Mon mot de passe</h2>
+      <p class="a-carte-sous-titre">À changer dès la première connexion.</p>
+      <form (ngSubmit)="changerMotDePasse()" novalidate>
+        @if (erreurMdp(); as m) {
+          <p class="a-alerte erreur" style="margin: 0">{{ m }}</p>
+        }
+        @if (succesMdp(); as m) {
+          <p class="a-alerte succes" style="margin: 0">{{ m }}</p>
+        }
+        <div class="a-champ">
+          <label for="m-actuel">Mot de passe actuel</label>
+          <input id="m-actuel" name="actuel" type="password" [(ngModel)]="mdp.actuel" autocomplete="current-password" />
+        </div>
+        <div class="a-champ">
+          <label for="m-nouveau">Nouveau mot de passe</label>
+          <input id="m-nouveau" name="nouveau" type="password" [(ngModel)]="mdp.nouveau" autocomplete="new-password" />
+        </div>
+        <div class="a-champ">
+          <label for="m-confirmation">Confirmation</label>
+          <input id="m-confirmation" name="confirmation" type="password" [(ngModel)]="mdp.confirmation" autocomplete="new-password" />
+        </div>
+        <button type="submit" class="a-bouton a-bouton-principal">Changer mon mot de passe</button>
+      </form>
+    </section>
+  </div>
+</div>

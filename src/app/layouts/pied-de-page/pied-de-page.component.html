@@ -1,0 +1,66 @@
+<footer class="pied section-nuit">
+  <div class="conteneur">
+    <div class="colonnes" appCascade>
+      <div class="col-marque">
+        <a routerLink="/" class="marque">
+          <span class="pastille-logo"><img src="images/logo.png" alt="Hidjra Voyages" width="125" height="105" loading="lazy" /></span>
+        </a>
+        <p>
+          Agence agréée par l’État, Hidjra Voyages Hadj et Oumra est spécialisée dans l’organisation du Hadj et de la
+          Oumra, avec un accompagnement fiable et professionnel.
+        </p>
+        <div class="reseaux">
+          @for (r of contenu.agence.reseaux; track r.nom) {
+            <a [href]="r.lien" target="_blank" rel="noopener" [attr.aria-label]="r.nom" appMagnetique>
+              <app-icone [nom]="r.nom.toLowerCase()" />
+            </a>
+          }
+        </div>
+      </div>
+
+      <div>
+        <h3>Navigation</h3>
+        <ul>
+          <li><a routerLink="/" class="lien-souligne">Accueil</a></li>
+          <li><a routerLink="/hadj" class="lien-souligne">Hadj {{ contenu.hadj.annee }}</a></li>
+          <li><a routerLink="/oumra" class="lien-souligne">Oumra Ramadan</a></li>
+          <li><a routerLink="/billetterie" class="lien-souligne">Billetterie</a></li>
+          <li><a routerLink="/a-propos" class="lien-souligne">À propos</a></li>
+          <li><a routerLink="/contact" class="lien-souligne">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Nous contacter</h3>
+        <ul>
+          @for (t of contenu.agence.telephones; track t) {
+            <li><a [href]="'tel:' + t.replaceAll(' ', '')" class="lien-souligne">{{ t }}</a></li>
+          }
+          <li><a [href]="'mailto:' + contenu.agence.email" class="lien-souligne">{{ contenu.agence.email }}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Nous trouver</h3>
+        <ul>
+          <li>{{ contenu.agence.adresse }}</li>
+          <li>{{ contenu.agence.ville }}</li>
+          @for (h of contenu.agence.horaires; track h.jours) {
+            <li class="horaire"><span>{{ h.jours }}</span><span>{{ h.heures }}</span></li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="conteneur-large">
+    <p class="signature" aria-hidden="true">HIDJRA</p>
+  </div>
+
+  <div class="conteneur bas">
+    <p>© {{ annee }} Agence Hidjra Voyages. Tous droits réservés.</p>
+    <button type="button" class="remonter" (click)="remonter()">
+      Retour en haut <app-icone nom="fleche" />
+    </button>
+  </div>
+</footer>

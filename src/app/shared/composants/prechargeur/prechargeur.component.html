@@ -1,0 +1,82 @@
+@if (visible()) {
+  <div class="pc" role="status" aria-label="Chargement de Hidjra Voyages">
+    <div class="pc-volet pc-volet-haut"></div>
+    <div class="pc-volet pc-volet-bas"></div>
+
+    <div class="pc-ciel" aria-hidden="true">
+      @for (e of etoiles; track $index) {
+        <i [style.left.%]="e.x" [style.top.%]="e.y" [style.animation-duration.s]="e.t" [style.animation-delay.s]="e.d"></i>
+      }
+    </div>
+
+    <!-- La scène du logo : la Kaaba en volume, l'orbite cyan et l'avion qui tourne autour -->
+    <div class="pc-scene" aria-hidden="true">
+      <div class="pc-halo"></div>
+
+      <svg class="pc-orbite pc-orbite-arriere" viewBox="0 0 600 600">
+        <defs>
+          <clipPath id="pc-moitie-arriere"><rect x="0" y="0" width="600" height="330" /></clipPath>
+          <linearGradient id="pc-degrade-orbite" x1="0" x2="1">
+            <stop offset="0" stop-color="#0060a8" />
+            <stop offset=".5" stop-color="#0bc0f7" />
+            <stop offset="1" stop-color="#1890f0" />
+          </linearGradient>
+        </defs>
+        <g transform="rotate(-12 300 330)" clip-path="url(#pc-moitie-arriere)">
+          <path class="pc-trace" [attr.d]="ellipse" />
+        </g>
+      </svg>
+
+      <div class="pc-kaaba-scene">
+        <div class="pc-ombre"></div>
+        <div class="pc-kaaba">
+          <div class="pc-face pc-face-avant"><span class="pc-porte"></span></div>
+          <div class="pc-face pc-face-arriere"></div>
+          <div class="pc-face pc-face-droite"></div>
+          <div class="pc-face pc-face-gauche"></div>
+          <div class="pc-face pc-face-dessus"></div>
+          <div class="pc-face pc-face-dessous"></div>
+        </div>
+      </div>
+
+      <svg class="pc-orbite pc-orbite-avant" viewBox="0 0 600 600">
+        <defs>
+          <clipPath id="pc-moitie-avant"><rect x="0" y="330" width="600" height="270" /></clipPath>
+        </defs>
+        <g transform="rotate(-12 300 330)" clip-path="url(#pc-moitie-avant)">
+          <path class="pc-trace pc-trace-avant" [attr.d]="ellipse" />
+        </g>
+      </svg>
+
+      <!-- Repère de l'avion : même rotation que l'orbite, pour qu'il épouse sa courbe -->
+      <div class="pc-plan-avion">
+        <div class="pc-avion">
+          <svg viewBox="-34 -20 68 40">
+            <defs>
+              <linearGradient id="pc-degrade-avion" x1="0" x2="1">
+                <stop offset="0" stop-color="#0078d8" />
+                <stop offset="1" stop-color="#0bc0f7" />
+              </linearGradient>
+            </defs>
+            <!-- Le nez pointe vers +x : c'est le sens de la marche sur la trajectoire -->
+            <path fill="url(#pc-degrade-avion)"
+              d="M22 -3 L-4 -3 L-14 -18 L-20 -18 L-14 -3 L-24 -3 L-29 -10 L-33 -10 L-30 0 L-33 10 L-29 10 L-24 3 L-14 3 L-20 18 L-14 18 L-4 3 L22 3 Q30 0 22 -3Z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="pc-titres">
+      <p class="pc-nom">HIDJRA VOYAGES</p>
+      <p class="pc-sous-titre">Agence · Hadj et Oumra</p>
+      <img class="pc-logo-court" src="images/logo.png" alt="" width="125" height="105" />
+    </div>
+
+    <div class="pc-pied">
+      <span>Abidjan</span>
+      <span class="pc-barre"><span class="pc-trait"></span></span>
+      <span>La Mecque</span>
+      <span class="pc-nombre">000</span>
+    </div>
+  </div>
+}

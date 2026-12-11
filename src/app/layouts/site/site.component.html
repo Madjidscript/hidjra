@@ -1,0 +1,21 @@
+<app-prechargeur />
+<app-curseur />
+<div class="grain" aria-hidden="true"></div>
+
+<app-en-tete />
+
+<!-- Ce qui est fixe à l'écran reste hors du défilement amorti (ScrollSmoother déplace #lisseur-contenu). -->
+<a class="whatsapp-flottant" [href]="contenu.lienWhatsapp('Bonjour Hidjra Voyages, je souhaite parler à un conseiller.')"
+  target="_blank" rel="noopener" aria-label="Contacter un conseiller sur WhatsApp">
+  <app-icone nom="whatsapp" [epaisseur]="1.7" />
+  <span>Un conseiller</span>
+</a>
+
+<div id="lisseur-cadre">
+  <div id="lisseur-contenu">
+    <main>
+      <router-outlet />
+    </main>
+    <app-pied-de-page />
+  </div>
+</div>

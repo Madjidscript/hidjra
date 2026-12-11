@@ -1,0 +1,71 @@
+<app-en-tete-page
+  image="images/blog-formation.jpg"
+  surtitre="À propos"
+  titre="Bienvenue chez"
+  accent="Hidjra Voyages."
+  texte="Une agence de voyages agréée, spécialisée dans l’organisation du Hadj et de la Oumra, élue meilleure agence d’organisation du Hajj." />
+
+<section class="section histoire">
+  <div class="conteneur histoire-grille">
+    <div class="histoire-photo" appApparition="rideau" data-curseur="Voir">
+      <img src="images/equipe.jpeg" alt="L’équipe Hidjra Voyages avec ses pèlerins" loading="lazy" [appParallaxe]="10" />
+    </div>
+    <div class="histoire-texte">
+      <p class="surtitre" appApparition>Notre agence</p>
+      <p class="manifeste" appTexteDecoupe="lecture">
+        Grâce à notre expertise, nous mettons à votre disposition des services de qualité dans les domaines du Hadj,
+        de la Oumra et de la billetterie aérienne, pour un accompagnement fiable et serein à chaque étape.
+      </p>
+      <p class="texte-intro" appApparition>
+        L’équipe de l’agence Hidjra Voyages Hadj et Oumra est composée d’encadreurs expérimentés, engagés à offrir des
+        prestations de qualité et une assistance de proximité, pour accompagner les pèlerins dans les meilleures
+        conditions tout au long de leur séjour spirituel. À cela s’ajoutent la billetterie aérienne, les réservations
+        d’hôtels et l’assistance visa.
+      </p>
+      <div class="histoire-chiffre" appApparition>
+        <span class="grand"><span [appCompteur]="10"></span></span>
+        <span>années à accompagner<br />les pèlerins ivoiriens</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-nuit valeurs">
+  <app-etoile class="valeurs-etoile" trace="defilement" />
+  <div class="conteneur">
+    <p class="surtitre" appApparition>Pourquoi nous choisir&nbsp;?</p>
+    <h2 class="titre-section" appTexteDecoupe="lignes">Ce qui nous <em>engage</em>.</h2>
+    <ul class="valeurs-grille" appCascade>
+      @for (v of valeurs; track v.titre) {
+        <li>
+          <app-icone [nom]="v.icone" [epaisseur]="1.2" />
+          <h3>{{ v.titre }}</h3>
+          <p>{{ v.texte }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur">
+    <p class="surtitre" appApparition>Nos services</p>
+    <h2 class="titre-section titre-services" appTexteDecoupe="lignes">Trois métiers, <em>un même soin</em>.</h2>
+    <div class="accordeon" appApparition>
+      @for (s of services; track s.titre; let i = $index) {
+        <a class="panneau" [routerLink]="s.route" data-curseur="Voir">
+          <img [src]="s.image" alt="" loading="lazy" />
+          <span class="panneau-voile"></span>
+          <span class="panneau-numero">0{{ i + 1 }}</span>
+          <div class="panneau-texte">
+            <h3>{{ s.titre }}</h3>
+            <p>{{ s.texte }}</p>
+            <span class="panneau-lien">Découvrir <app-icone nom="fleche-droite" /></span>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<app-appel-action />

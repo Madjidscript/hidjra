@@ -1,0 +1,138 @@
+<app-en-tete-page
+  image="images/hadj-2024.jpg"
+  arabe="الحج"
+  [surtitre]="'Hadj ' + contenu.hadj.annee + (contenu.ouvertures.hadj ? ' · Préinscriptions ouvertes' : '')"
+  titre="Le grand"
+  accent="pèlerinage."
+  texte="Le Hajj est l’un des cinq piliers de l’Islam. Contrairement à la Oumra, accomplie tout au long de l’année, il se déroule à des dates précises du mois de Dhul-Hijja, dernier mois du calendrier islamique.">
+  <a class="bouton" [routerLink]="contenu.liens.preinscriptionHadj" appMagnetique>
+    <span class="bouton-texte"><span>Préinscription</span></span>
+    <app-icone nom="fleche" />
+  </a>
+  <a class="bouton bouton-contour" [href]="contenu.lienWhatsapp('Bonjour, je souhaite des informations sur le Hadj ' + contenu.hadj.annee + '.')"
+    target="_blank" rel="noopener" appMagnetique>
+    <span class="bouton-texte"><span>Contacter un conseiller</span></span>
+  </a>
+</app-en-tete-page>
+
+<!-- =================================================================== PROGRAMME -->
+<section class="section programme section-nuit">
+  <div class="conteneur programme-grille">
+    <div>
+      <p class="surtitre" appApparition>Programme</p>
+      <h2 class="titre-section" appTexteDecoupe="lignes">Vingt-cinq jours <em>pour une vie</em>.</h2>
+    </div>
+    <div class="dates" appApparition>
+      <div class="date">
+        <span class="date-libelle">Départ probable</span>
+        <span class="date-valeur">{{ contenu.hadj.depart | date: 'dd' }} <em>{{ contenu.hadj.depart | date: 'MMMM' }}</em> {{ contenu.hadj.depart | date: 'y' }}</span>
+      </div>
+      <div class="date-trait" aria-hidden="true">
+        <app-icone nom="avion" />
+      </div>
+      <div class="date">
+        <span class="date-libelle">Retour probable</span>
+        <span class="date-valeur">{{ contenu.hadj.retour | date: 'dd' }} <em>{{ contenu.hadj.retour | date: 'MMMM' }}</em> {{ contenu.hadj.retour | date: 'y' }}</span>
+      </div>
+    </div>
+    <app-compte-a-rebours class="programme-compte" appApparition [cible]="contenu.hadj.depart"
+      titre="Il reste avant le départ" />
+  </div>
+</section>
+
+<!-- =================================================================== FORMULES -->
+<section class="section">
+  <div class="conteneur">
+    <div class="entete">
+      <p class="surtitre" appApparition>Nos formules</p>
+      <h2 class="titre-section" appTexteDecoupe="lignes">Choisissez votre <em>confort</em>.</h2>
+    </div>
+    <app-formules [groupes]="groupes" [avecLien]="false" />
+  </div>
+</section>
+
+<!-- =================================================================== DOSSIER -->
+<section class="section section-sable-2">
+  <div class="conteneur dossier">
+    <div class="dossier-bloc">
+      <span class="dossier-icone" appApparition="zoom"><app-icone nom="document" /></span>
+      <p class="surtitre" appApparition>Documents à fournir</p>
+      <h2 class="titre-bloc" appTexteDecoupe="lignes">Votre dossier</h2>
+      <app-liste-cochee [elements]="contenu.documentsHadj" />
+    </div>
+    <div class="dossier-bloc">
+      <span class="dossier-icone" appApparition="zoom"><app-icone nom="seringue" /></span>
+      <p class="surtitre" appApparition>Vaccinations obligatoires</p>
+      <h2 class="titre-bloc" appTexteDecoupe="lignes">Votre santé</h2>
+      <app-liste-cochee [elements]="contenu.vaccinsHadj" />
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== PARCOURS -->
+<app-parcours [etapes]="contenu.parcoursHadj" titre="Votre Hadj, étape par étape" />
+
+<!-- =================================================================== PRESTATIONS -->
+<section class="section">
+  <div class="conteneur">
+    <div class="entete">
+      <p class="surtitre" appApparition>Nos prestations</p>
+      <h2 class="titre-section" appTexteDecoupe="lignes">Ce qui est <em>inclus</em>.</h2>
+    </div>
+    <app-prestations [prestations]="contenu.prestationsHadj" />
+  </div>
+</section>
+
+<!-- =================================================================== PAIEMENT -->
+<section class="section section-sable-2 paiement">
+  <div class="conteneur paiement-grille">
+    <div>
+      <p class="surtitre" appApparition>Paiement</p>
+      <h2 class="titre-section" appTexteDecoupe="lignes">Un paiement <em>sécurisé</em>.</h2>
+      <p class="texte-intro paiement-texte" appApparition>
+        Pour vous inscrire à l’offre Hadj, merci d’effectuer vos paiements sur le compte séquestre de l’agence.
+        Vos fonds y sont protégés jusqu’à la réalisation de votre voyage.
+      </p>
+      <a class="lien-document lien-souligne" href="images/paiement-hadj.jpeg" target="_blank" rel="noopener" appApparition>
+        Voir le document original
+      </a>
+    </div>
+
+    <div class="carte-bancaire" appApparition="zoom" [appInclinaison]="10">
+      <div class="cb-haut">
+        <span class="cb-puce" aria-hidden="true"></span>
+        <span class="cb-type">Compte séquestre</span>
+      </div>
+      <p class="cb-libelle">RIB</p>
+      <p class="cb-rib">{{ sequestre.rib }}</p>
+      <div class="cb-bas">
+        <div>
+          <p class="cb-libelle">Banque</p>
+          <p>{{ sequestre.banque }}</p>
+        </div>
+        <div>
+          <p class="cb-libelle">Titulaire</p>
+          <p>{{ sequestre.titulaire }}</p>
+        </div>
+      </div>
+      <button type="button" class="cb-copier" (click)="copierRib()">
+        <app-icone [nom]="copie() ? 'check' : 'document'" />
+        {{ copie() ? 'RIB copié' : 'Copier le RIB' }}
+      </button>
+      <span class="reflet" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== ÉDITIONS -->
+<section class="section">
+  <div class="conteneur">
+    <div class="entete">
+      <p class="surtitre" appApparition>Éditions précédentes</p>
+      <h2 class="titre-section" appTexteDecoupe="lignes">Nos pèlerins, <em>en images</em>.</h2>
+    </div>
+    <app-editions [editions]="contenu.editionsHadj" />
+  </div>
+</section>
+
+<app-appel-action />

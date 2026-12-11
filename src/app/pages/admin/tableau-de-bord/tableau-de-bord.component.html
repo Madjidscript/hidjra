@@ -1,0 +1,87 @@
+<div class="a-page-tete">
+  <div>
+    <h1>{{ bonjour() }}{{ auth.utilisateur() ? ', ' + auth.utilisateur()!.nom.split(' ')[0] : '' }}.</h1>
+    <p>Voici où en sont les demandes reçues sur le site.</p>
+  </div>
+  <div class="a-page-actions">
+    <a class="a-bouton" routerLink="/admin/parametres"><app-icone nom="reglages" /> Paramètres du site</a>
+    <a class="a-bouton a-bouton-principal" routerLink="/admin/demandes" [queryParams]="{ statut: 'NOUVELLE' }">
+      <app-icone nom="document" /> Traiter les nouvelles
+    </a>
+  </div>
+</div>
+
+@if (erreur(); as e) {
+  <p class="a-alerte erreur">{{ e }}</p>
+}
+
+@if (donnees(); as d) {
+  <div class="a-stats">
+    <a class="a-stat a-stat-forte" routerLink="/admin/demandes" [queryParams]="{ statut: 'NOUVELLE' }">
+      <p class="a-stat-libelle"><app-icone nom="document" /> À traiter</p>
+      <p class="a-stat-valeur">{{ d.nouvelles }}</p>
+      <p class="a-stat-note">demandes nouvelles</p>
+    </a>
+    <div class="a-stat">
+      <p class="a-stat-libelle"><app-icone nom="calendrier" /> 7 derniers jours</p>
+      <p class="a-stat-valeur">{{ d.cetteSemaine }}</p>
+      <p class="a-stat-note">demandes reçues</p>
+    </div>
+    <div class="a-stat">
+      <p class="a-stat-libelle"><app-icone nom="tableau" /> Au total</p>
+      <p class="a-stat-valeur">{{ d.total }}</p>
+      <p class="a-stat-note">depuis l’ouverture</p>
+    </div>
+  </div>
+
+  <div class="a-stats">
+    @for (c of d.parType; track c.type) {
+      <a class="a-stat" routerLink="/admin/demandes" [queryParams]="{ type: c.type }">
+        <p class="a-stat-libelle"><app-icone [nom]="icone(c.type)" /> {{ c.libelle }}</p>
+        <p class="a-stat-valeur">{{ c.total }}</p>
+        <p class="a-stat-note">{{ c.nouvelles }} nouvelle{{ c.nouvelles > 1 ? 's' : '' }}</p>
+      </a>
+    }
+  </div>
+
+  <section class="a-carte">
+    <h2 class="a-carte-titre"><app-icone nom="horloge" /> Dernières demandes</h2>
+    <p class="a-carte-sous-titre">Cliquez sur une ligne pour l’ouvrir.</p>
+    @if (d.dernieres.length) {
+      <div class="a-table-cadre">
+        <table class="a-table">
+          <thead>
+            <tr>
+              <th>Référence</th>
+              <th>Demandeur</th>
+              <th>Type</th>
+              <th>Reçue le</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (x of d.dernieres; track x.id) {
+              <tr class="cliquable" (click)="router.navigate(['/admin/demandes', x.id])">
+                <td class="a-ref">{{ x.reference }}</td>
+                <td>
+                  <div class="a-fort">{{ x.nom }}</div>
+                  <div class="a-doux">{{ x.telephone || x.email }}</div>
+                </td>
+                <td>{{ x.typeLibelle }}</td>
+                <td class="a-doux">{{ x.dateCreation | date: 'dd/MM/yyyy à HH:mm' }}</td>
+                <td><span class="a-badge" [class]="x.statut">{{ libelleStatut(x.statut) }}</span></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="a-vide">
+        <app-icone nom="document" />
+        <p>Aucune demande pour l’instant. Elles apparaîtront ici dès qu’un visiteur enverra un formulaire.</p>
+      </div>
+    }
+  </section>
+} @else if (!erreur()) {
+  <div class="a-chargement"></div>
+}

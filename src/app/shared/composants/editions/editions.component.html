@@ -1,0 +1,20 @@
+<ul class="liste" appCascade (pointerleave)="survolee.set(-1)">
+  @for (e of editions(); track e.titre; let i = $index) {
+    <li>
+      <a class="ligne" [href]="e.lien" target="_blank" rel="noopener" data-curseur="Voir"
+        (pointerenter)="survolee.set(i)" [class.estompee]="survolee() !== -1 && survolee() !== i">
+        <span class="index">0{{ i + 1 }}</span>
+        <img class="vignette" [src]="e.image" alt="" loading="lazy" />
+        <span class="titre">{{ e.titre }}</span>
+        <span class="lieu">{{ e.lieu }}</span>
+        <app-icone nom="fleche" class="fleche" />
+      </a>
+    </li>
+  }
+</ul>
+
+<div class="apercu" aria-hidden="true" [class.visible]="survolee() !== -1">
+  @for (e of editions(); track e.titre; let i = $index) {
+    <img [src]="e.image" alt="" loading="lazy" [class.active]="survolee() === i" />
+  }
+</div>

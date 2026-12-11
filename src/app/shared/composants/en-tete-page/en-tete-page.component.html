@@ -1,0 +1,31 @@
+<header class="en-tete sur-nuit" [class.avec-image]="!!image()">
+  @if (image()) {
+    <div class="cadre-image" aria-hidden="true">
+      <img class="fond-image" [src]="image()" alt="" />
+    </div>
+  }
+  <div class="voile" aria-hidden="true"></div>
+  <app-etoile class="motif" trace="intro" />
+  <ng-content select="[decor]" />
+
+  <div class="conteneur contenu">
+    @if (arabe()) {
+      <p class="arabe" lang="ar">{{ arabe() }}</p>
+    }
+    @if (surtitre()) {
+      <p class="surtitre">{{ surtitre() }}</p>
+    }
+    <h1 class="titre" appTexteDecoupe="lignes" [decoupeAuDemarrage]="true" [decoupeDelai]="0.15">
+      {{ titre() }}
+      @if (accent()) {
+        <em>{{ accent() }}</em>
+      }
+    </h1>
+    @if (texte()) {
+      <p class="texte">{{ texte() }}</p>
+    }
+    <div class="actions">
+      <ng-content />
+    </div>
+  </div>
+</header>

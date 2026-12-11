@@ -1,0 +1,87 @@
+<div class="a-page-tete">
+  <div>
+    <h1>Demandes</h1>
+    <p>Préinscriptions, inscriptions, réservations et messages reçus sur le site.</p>
+  </div>
+  <div class="a-page-actions">
+    <button type="button" class="a-bouton" (click)="exporter()" [disabled]="exportEnCours()">
+      <app-icone nom="telecharger" /> {{ exportEnCours() ? 'Export…' : 'Exporter pour Excel' }}
+    </button>
+  </div>
+</div>
+
+<div class="a-onglets" role="tablist" aria-label="Type de demande">
+  <button type="button" class="a-onglet" [class.actif]="!filtres.type" (click)="appliquer({ type: '' })">Toutes</button>
+  @for (t of types; track t.valeur) {
+    <button type="button" class="a-onglet" [class.actif]="filtres.type === t.valeur" (click)="appliquer({ type: t.valeur })">
+      <app-icone [nom]="t.icone" /> {{ t.libelle }}
+    </button>
+  }
+</div>
+
+<div class="a-filtres">
+  <label class="a-recherche">
+    <app-icone nom="recherche" />
+    <input type="search" name="recherche" placeholder="Nom, référence, téléphone, e-mail…" [(ngModel)]="filtres.recherche"
+      (ngModelChange)="rechercher()" aria-label="Rechercher" />
+  </label>
+  <select name="statut" [ngModel]="filtres.statut" (ngModelChange)="appliquer({ statut: $event })" aria-label="Statut"
+    style="width: auto; min-width: 180px">
+    <option value="">Tous les statuts</option>
+    @for (s of statuts; track s.valeur) {
+      <option [value]="s.valeur">{{ s.libelle }}</option>
+    }
+  </select>
+</div>
+
+@if (erreur(); as e) {
+  <p class="a-alerte erreur">{{ e }}</p>
+}
+
+@if (page(); as p) {
+  @if (p.elements.length) {
+    <div class="a-table-cadre">
+      <table class="a-table">
+        <thead>
+          <tr>
+            <th>Référence</th>
+            <th>Demandeur</th>
+            <th>Contact</th>
+            <th>Type</th>
+            <th>Reçue le</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (x of p.elements; track x.id) {
+            <tr class="cliquable" (click)="router.navigate(['/admin/demandes', x.id])">
+              <td class="a-ref">{{ x.reference }}</td>
+              <td class="a-fort">{{ x.nom }}</td>
+              <td>
+                <div>{{ x.telephone || '—' }}</div>
+                <div class="a-doux">{{ x.email }}</div>
+              </td>
+              <td>{{ x.typeLibelle }}</td>
+              <td class="a-doux">{{ x.dateCreation | date: 'dd/MM/yyyy HH:mm' }}</td>
+              <td><span class="a-badge" [class]="x.statut">{{ libelleStatut(x.statut) }}</span></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="a-pagination">
+      <span>{{ p.total }} demande{{ p.total > 1 ? 's' : '' }} · page {{ p.page + 1 }} sur {{ p.pages || 1 }}</span>
+      <span class="a-page-actions">
+        <button type="button" class="a-bouton" [disabled]="p.page === 0" (click)="appliquer({ page: p.page - 1 })">Précédente</button>
+        <button type="button" class="a-bouton" [disabled]="p.page + 1 >= p.pages" (click)="appliquer({ page: p.page + 1 })">Suivante</button>
+      </span>
+    </div>
+  } @else {
+    <div class="a-carte a-vide">
+      <app-icone nom="recherche" />
+      <p>Aucune demande ne correspond à ces filtres.</p>
+    </div>
+  }
+} @else if (!erreur()) {
+  <div class="a-chargement"></div>
+}

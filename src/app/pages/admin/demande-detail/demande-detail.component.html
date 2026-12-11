@@ -1,0 +1,99 @@
+<a class="a-retour" routerLink="/admin/demandes"><app-icone nom="fleche-droite" /> Toutes les demandes</a>
+
+@if (erreur(); as e) {
+  <p class="a-alerte erreur">{{ e }}</p>
+}
+
+@if (demande(); as d) {
+  <div class="a-page-tete">
+    <div>
+      <h1>{{ d.nom }}</h1>
+      <p>{{ d.typeLibelle }} · <span class="a-ref" style="color: var(--bleu); font-weight: 600">{{ d.reference }}</span></p>
+    </div>
+    <div class="a-page-actions">
+      <span class="a-badge" [class]="d.statut">{{ libelleStatut(d.statut) }}</span>
+      <button type="button" class="a-bouton" (click)="imprimer()"><app-icone nom="document" /> Imprimer</button>
+    </div>
+  </div>
+
+  <div class="dd-grille">
+    <section class="a-carte">
+      @for (s of d.sections; track $index) {
+        <div class="dd-section">
+          <h3>{{ s.titre }}</h3>
+          <dl>
+            @for (c of s.champs; track $index) {
+              <div class="dd-ligne">
+                <dt>{{ c.libelle }}</dt>
+                <dd>{{ c.valeur }}</dd>
+              </div>
+            }
+          </dl>
+        </div>
+      } @empty {
+        <pre style="white-space: pre-wrap; font: inherit">{{ d.resume }}</pre>
+      }
+    </section>
+
+    <div class="dd-collant">
+      <section class="a-carte">
+        <h2 class="a-carte-titre"><app-icone nom="telephone" /> Recontacter</h2>
+        <p class="a-carte-sous-titre">Un clic ouvre l’appel, WhatsApp ou votre messagerie.</p>
+        <div class="dd-contact">
+          @if (d.telephone) {
+            <a class="a-bouton" [href]="'tel:' + d.telephone.replaceAll(' ', '')"><app-icone nom="telephone" /> {{ d.telephone }}</a>
+            <a class="a-bouton" [href]="whatsapp(d)" target="_blank" rel="noopener"><app-icone nom="whatsapp" /> Écrire sur WhatsApp</a>
+          }
+          @if (d.email) {
+            <a class="a-bouton" [href]="'mailto:' + d.email + '?subject=' + d.reference"><app-icone nom="email" /> {{ d.email }}</a>
+          }
+        </div>
+      </section>
+
+      <section class="a-carte">
+        <h2 class="a-carte-titre"><app-icone nom="check" /> Suivi</h2>
+        <p class="a-carte-sous-titre">Le statut et la note ne sont visibles que par l’équipe.</p>
+
+        @if (message(); as m) {
+          <p class="a-alerte succes">{{ m }}</p>
+        }
+
+        <div class="a-champ" style="margin-bottom: 14px">
+          <span class="a-libelle">Statut</span>
+          <div class="dd-statuts" role="radiogroup" aria-label="Statut">
+            @for (s of statuts; track s.valeur) {
+              <button type="button" class="dd-statut" role="radio" [attr.aria-checked]="statut === s.valeur"
+                [class.actif]="statut === s.valeur" (click)="statut = s.valeur">
+                {{ s.libelle }}
+              </button>
+            }
+          </div>
+        </div>
+        <div class="a-champ" style="margin-bottom: 14px">
+          <label for="note">Note interne</label>
+          <textarea id="note" name="note" rows="4" [(ngModel)]="note"
+            placeholder="Ex. rappelé le 12/12, attend son passeport…"></textarea>
+        </div>
+        <button type="button" class="a-bouton a-bouton-principal" style="width: 100%" (click)="enregistrer()"
+          [disabled]="enregistrement()">
+          {{ enregistrement() ? 'Enregistrement…' : 'Enregistrer' }}
+        </button>
+      </section>
+
+      <section class="a-carte">
+        <div class="dd-meta">
+          <span>Reçue le {{ d.dateCreation | date: 'dd/MM/yyyy à HH:mm' }}</span>
+          @if (d.dateModification) {
+            <span>Modifiée le {{ d.dateModification | date: 'dd/MM/yyyy à HH:mm' }}</span>
+          }
+        </div>
+        <button type="button" class="a-bouton a-bouton-discret a-bouton-danger" style="margin-top: 10px; padding: 0"
+          (click)="supprimer()">
+          <app-icone nom="poubelle" /> Supprimer la demande
+        </button>
+      </section>
+    </div>
+  </div>
+} @else if (!erreur()) {
+  <div class="a-chargement"></div>
+}

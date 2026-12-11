@@ -1,0 +1,158 @@
+:host {
+  display: block;
+}
+
+.pied {
+  padding-top: clamp(80px, 10vw, 130px);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(11, 192, 247, 0.14), transparent 70%),
+    var(--nuit);
+}
+
+.colonnes {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 48px;
+
+  h3 {
+    font-family: var(--police-texte);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-clair);
+    margin-bottom: 22px;
+  }
+
+  ul {
+    display: grid;
+    gap: 10px;
+    font-size: 14.5px;
+    color: rgba(255, 255, 255, 0.72);
+  }
+}
+
+.col-marque p {
+  max-width: 36ch;
+  margin: 22px 0 26px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.pastille-logo {
+  display: inline-grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  padding: 8px;
+  border-radius: 20px;
+  background: #fff;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.reseaux {
+  display: flex;
+  gap: 10px;
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 19px;
+    transition: background 0.4s, color 0.4s, border-color 0.4s;
+
+    &:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--nuit);
+    }
+  }
+}
+
+.horaire {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  span:last-child {
+    color: #fff;
+  }
+}
+
+/* ------------------------------------------------------------------ signature */
+.conteneur-large {
+  padding-inline: 2vw;
+}
+
+.signature {
+  margin-top: clamp(50px, 8vw, 100px);
+  font-family: var(--police-titre);
+  font-size: 27.5vw;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  text-align: center;
+  color: var(--accent);
+  user-select: none;
+  /* Le nom s'efface vers le bas, comme posé à l'horizon */
+  -webkit-mask-image: linear-gradient(180deg, #000 25%, transparent 105%);
+  mask-image: linear-gradient(180deg, #000 25%, transparent 105%);
+}
+
+.bas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-block: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.remonter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff;
+
+  app-icone {
+    transform: rotate(-45deg);
+    transition: transform 0.5s var(--sortie);
+  }
+
+  &:hover app-icone {
+    transform: rotate(-45deg) translate(3px, -3px);
+  }
+}
+
+@media (max-width: 960px) {
+  .colonnes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .colonnes {
+    grid-template-columns: 1fr;
+  }
+
+  .bas {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

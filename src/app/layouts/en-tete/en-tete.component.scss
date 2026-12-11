@@ -1,0 +1,288 @@
+:host {
+  display: contents;
+}
+
+.barre {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  height: var(--en-tete);
+  color: #fff;
+  view-transition-name: en-tete;
+  transition: transform 0.7s var(--sortie), background-color 0.5s, height 0.5s var(--sortie), box-shadow 0.5s;
+
+  &.compact {
+    height: 70px;
+    background: rgba(6, 24, 43, 0.78);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  &.cache {
+    transform: translateY(-100%);
+  }
+
+  &.menu-ouvert {
+    background: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+}
+
+.interieur {
+  height: 100%;
+  max-width: 1440px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* ------------------------------------------------------------------ marque */
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+
+.pastille-logo {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: #fff;
+  padding: 5px;
+  transition: transform 0.6s var(--sortie);
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+
+  .marque:hover & {
+    transform: rotate(-8deg) scale(1.06);
+  }
+}
+
+.nom {
+  display: grid;
+  line-height: 1.1;
+
+  strong {
+    font-family: var(--police-titre);
+    font-size: 1.45rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  small {
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-clair);
+  }
+}
+
+/* ------------------------------------------------------------------ navigation */
+.nav {
+  display: flex;
+  gap: 4px;
+  margin-inline: auto;
+
+  a {
+    position: relative;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.82);
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 2px;
+      width: 5px;
+      height: 5px;
+      margin-left: -2.5px;
+      border-radius: 50%;
+      background: var(--accent);
+      transform: scale(0);
+      transition: transform 0.5s var(--sortie);
+    }
+
+    &.actif {
+      color: #fff;
+
+      &::after {
+        transform: scale(1);
+      }
+    }
+  }
+}
+
+/* Le libellé roule au survol, comme les boutons */
+.nav-texte {
+  display: block;
+  height: 1.5em;
+  line-height: 1.5em;
+  overflow: hidden;
+
+  > span {
+    display: block;
+    text-shadow: 0 1.5em var(--accent-clair);
+    transition: transform 0.55s var(--sortie);
+  }
+
+  a:hover & > span {
+    transform: translateY(-1.5em);
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bouton-preinscription {
+  height: 46px;
+  padding: 0 22px;
+  font-size: 11.5px;
+}
+
+/* ------------------------------------------------------------------ burger */
+.burger {
+  display: none;
+  position: relative;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  span {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.6s var(--sortie), right 0.6s var(--sortie);
+
+    &:first-child {
+      top: 19px;
+    }
+
+    &:last-child {
+      top: 27px;
+      right: 20px;
+    }
+  }
+
+  .menu-ouvert & span {
+    &:first-child {
+      transform: translateY(4px) rotate(45deg);
+    }
+
+    &:last-child {
+      right: 14px;
+      transform: translateY(-4px) rotate(-45deg);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ menu mobile */
+.menu-mobile {
+  position: fixed;
+  inset: 0;
+  z-index: 850;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--en-tete) + 30px) var(--marge) 40px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse 80% 50% at 100% 0%, rgba(11, 192, 247, 0.2), transparent 60%),
+    var(--nuit);
+  clip-path: circle(0% at calc(100% - 44px) 42px);
+  visibility: hidden;
+  /* Reste visible le temps que le cercle se referme */
+  transition: visibility 0s 0.75s;
+
+  &.ouvert {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+
+.menu-liens {
+  display: grid;
+}
+
+.menu-ligne {
+  display: block;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.menu-lien {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 10px 0;
+  font-family: var(--police-titre);
+  font-size: clamp(2.2rem, 9vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.15;
+
+  small {
+    font-family: var(--police-texte);
+    font-size: 11px;
+    color: var(--accent-clair);
+  }
+}
+
+.menu-pied {
+  display: grid;
+  gap: 14px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+
+  a:not(.bouton) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .bouton {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 1100px) {
+  .nav {
+    display: none;
+  }
+
+  .burger {
+    display: block;
+  }
+
+  .actions {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .bouton-preinscription {
+    display: none;
+  }
+
+  .nom small {
+    display: none;
+  }
+}

@@ -1,0 +1,82 @@
+:host {
+  display: block;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  @media (max-width: 1000px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+  border-top: 1px solid rgba(127, 140, 155, 0.25);
+  border-left: 1px solid rgba(127, 140, 155, 0.25);
+}
+
+.case {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-height: 210px;
+  padding: 28px;
+  border-right: 1px solid rgba(127, 140, 155, 0.25);
+  border-bottom: 1px solid rgba(127, 140, 155, 0.25);
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.5s var(--sortie);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--nuit);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.6s var(--sortie);
+  }
+
+  &:hover {
+    color: #fff;
+
+    &::before {
+      transform: scaleY(1);
+    }
+
+    app-icone {
+      color: var(--accent-clair);
+      transform: translateY(-4px) scale(1.06);
+    }
+  }
+
+  app-icone {
+    font-size: 46px;
+    color: var(--bleu);
+    transition: transform 0.6s var(--sortie), color 0.4s;
+  }
+
+  :host-context(.section-nuit) & app-icone {
+    color: var(--accent-clair);
+  }
+}
+
+.indice {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  font-family: var(--police-titre);
+  font-size: 13px;
+  opacity: 0.45;
+}
+
+.libelle {
+  margin-top: auto;
+  font-family: var(--police-titre);
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
